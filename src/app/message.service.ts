@@ -7,7 +7,7 @@ import { MessageType } from '../enums/message-type.enum';
 })
 export class MessageService {
   private _messages: Message[] = [];
-  private _nextId = 1;
+  private _nextId: number = 1; 
 
   get messages(): ReadonlyArray<Message> {
     return this._messages;
@@ -29,6 +29,6 @@ export class MessageService {
   }
 
   closeMessage(id: number): void {
-    this._messages = this._messages.filter(m => m.id !== id);
+    this._messages = this._messages.filter((m: Message) => m.id !== id);
   }
 }

@@ -15,7 +15,7 @@ export class StorageService {
 
   public get<T>(key: string): T | null {
     try {
-      const item = localStorage.getItem(key);
+      const item: string | null = localStorage.getItem(key); 
       return item ? (JSON.parse(item) as T) : null;
     } catch (error: unknown) {
       console.error('Ошибка чтения из localStorage', error);
