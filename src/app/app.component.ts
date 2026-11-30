@@ -1,12 +1,9 @@
 import { Component } from '@angular/core';
+import { JsonPipe } from '@angular/common';
 import { HeroComponent } from './hero/hero.component';
+import { AboutComponent } from './about/about.component';
 import { Color } from '../enums/color';
 import { Collection } from '../collection';
-import { AboutComponent } from './about/about.component';
-@Component({
-  selector: 'app-root',
-  imports: [AboutComponent, HeroComponent],
-import { JsonPipe } from '@angular/common';
 import {
   sum,
   formatText,
@@ -17,9 +14,10 @@ import {
   usersWithEmails,
   usersStartingWithM,
 } from './training';
+
 @Component({
   selector: 'app-root',
-  imports: [JsonPipe],
+  imports: [AboutComponent, HeroComponent, JsonPipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -51,7 +49,6 @@ export class AppComponent {
     this.saveLastVisit();
     this.saveVisitCount();
     console.log('Красный основной:', this.isPrimaryColor(Color.Red));
-
     console.log('Жёлтый основной:', this.isPrimaryColor(Color.Yellow));
 
     const numberCollection = new Collection<number>();
@@ -75,6 +72,7 @@ export class AppComponent {
     stringCollection.clear();
     console.log('После очистки:', stringCollection.getAll());
   }
+
   myResult = sum(15, 25);
 
   testUpper = formatText('привет, мир', 'uppercase');
