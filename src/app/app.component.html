@@ -1,1 +1,73 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<header class="header">
+  <div class="logo">
+    <img src="/assets/fonts/images/logo.png" alt="logo">
+    <span class="company-name">{{companyName}}</span>
+  </div>
+
+  <nav class="navigation">
+    <a href="#">Главная</a>
+    <a href="#">Про гида</a>
+    <a href="#">Программа тура</a>
+    <a href="#">Стоимость</a>
+    <a href="#">Блог</a>
+    <a href="#">Контакты</a>
+  </nav>
+
+  <button class="btn-consultation">Консультация</button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ<br>С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ</h2>
+    
+    <div class="search-form">
+      <!-- 1. Локация -->
+      <div class="input-group">
+        <div class="field-wrapper">
+          <select class="form-control">
+            <option value="" disabled selected>Локация для тура</option>
+            <option value="altai">Алтай</option>
+            <option value="caucasus">Кавказ</option>
+            <option value="kamchatka">Камчатка</option>
+          </select>
+          <svg class="field-icon" width="14" height="8" viewBox="0 0 14 8" fill="none">
+            <path d="M1 1L7 7L13 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="hint">выберите из списка</span>
+      </div>
+      
+      
+      <div class="input-group">
+        <div class="field-wrapper">
+          <input type="text" class="form-control" placeholder="Дата похода">
+          <svg class="field-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="3" width="14" height="13" rx="2" stroke="white" stroke-width="1.5"/>
+            <path d="M2 7H16" stroke="white" stroke-width="1.5"/>
+            <path d="M6 1.5V4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 1.5V4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="hint">укажите дату</span>
+      </div>
+
+      
+      <div class="input-group">
+        <div class="field-wrapper">
+          <select class="form-control">
+            <option value="" disabled selected>Участники</option>
+            <option value="4">4 человека</option>
+            <option value="6">6 человек</option>
+            <option value="8">8 человек</option>
+          </select>
+          <svg class="field-icon" width="14" height="8" viewBox="0 0 14 8" fill="none">
+            <path d="M1 1L7 7L13 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="hint">выберите из списка</span>
+      </div>
+      
+      <button class="btn-search">Найти программу</button> 
+    </div>
+  </div>
+</section>
