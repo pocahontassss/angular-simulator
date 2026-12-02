@@ -10,7 +10,11 @@
 
       <form class="search-form">
         <div class="search-form__item">
-          <select class="search-form__field search-form__field--select">
+          <select
+            class="search-form__field search-form__field--select"
+            [(ngModel)]="location"
+            name="location"
+          >
             <option value="">Локация для тура</option>
             <option value="uk">Великобритания</option>
             <option value="ru">Россия</option>
@@ -23,16 +27,22 @@
             type="text"
             class="search-form__field search-form__field--date"
             placeholder="Дата похода"
+            [(ngModel)]="date"
+            name="date"
           />
           <span class="search-form__hint">Укажите дату</span>
         </div>
 
         <div class="search-form__item">
-          <select class="search-form__field search-form__field--select">
-            <option>Участники</option>
-            <option>4 человека</option>
-            <option>5 человека</option>
-            <option>6 человека</option>
+          <select
+            class="search-form__field search-form__field--select"
+            [(ngModel)]="participants"
+            name="participants"
+          >
+            <option value="">Участники</option>
+            <option value="4">4 человека</option>
+            <option value="5">5 человека</option>
+            <option value="6">6 человека</option>
           </select>
 
           <span class="search-form__hint">Выберите из списка</span>

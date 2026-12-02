@@ -1,3 +1,18 @@
-<app-hero></app-hero>
-<app-about></app-about>
+@if (isLoading) {
+  <div class="loader-screen">
+    <div class="spinner"></div>
+  </div>
+} @else {
+  <app-hero></app-hero>
+  <app-about></app-about>
+  <app-programs></app-programs>
 
+  <section class="live-input-section">
+    <div class="container live-input-box">
+      <input type="text" placeholder="Введите текст..." [(ngModel)]="liveText" name="liveText" />
+      <p>
+        Вы ввели: <span>{{ liveText }}</span>
+      </p>
+    </div>
+  </section>
+}

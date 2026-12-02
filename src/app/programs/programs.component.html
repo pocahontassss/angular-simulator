@@ -1,0 +1,33 @@
+<section class="programs">
+  <div class="container programs__container">
+    <div class="programs__info">
+      <span class="programs__subtitle">наше предложение</span>
+      <h2 class="programs__title">Лучшие программы для тебя</h2>
+      <p class="programs__desc">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+      </p>
+
+      <div class="programs__list">
+        @for (item of features; track item.id) {
+          <div class="program-item">
+            <img [src]="item.icon" [alt]="item.title" class="program-item__icon" />
+            <div class="program-item__content">
+              <h4 class="program-item__title">{{ item.title }}</h4>
+              <p class="program-item__desc">{{ item.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <button class="programs__btn">Стоимость программ</button>
+    </div>
+
+    <div class="programs__gallery">
+      <img src="/rectangle8.jpg" alt="" />
+      <img src="/rectangle9.jpg" alt="" />
+      <img src="/rectangle10.jpg" alt="" />
+      <img src="/rectangle11.jpg" alt="" />
+    </div>
+  </div>
+</section>

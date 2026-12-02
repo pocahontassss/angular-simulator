@@ -1,49 +1,27 @@
-import { Component } from '@angular/core';
-import { JsonPipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { HeroComponent } from './hero/hero.component';
 import { AboutComponent } from './about/about.component';
+import { ProgramsComponent } from './programs/programs.component';
+import { FormsModule } from '@angular/forms';
 import { Color } from '../enums/color';
 import { Collection } from '../collection';
-import {
-  sum,
-  formatText,
-  user1,
-  admin1,
-  users,
-  filteredUsers,
-  usersWithEmails,
-  usersStartingWithM,
-} from './training';
+import { sum, formatText, filteredUsers, usersWithEmails, usersStartingWithM } from './training';
 
 @Component({
   selector: 'app-root',
-  imports: [AboutComponent, HeroComponent, JsonPipe],
+  imports: [AboutComponent, ProgramsComponent, HeroComponent, FormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent {
-  isPrimaryColor(color: Color): boolean {
-    if (color === Color.Red || color === Color.Green || color === Color.Blue) {
-      return true;
-    }
-    return false;
-  }
-
-  saveLastVisit() {
-    const now = new Date();
-    localStorage.setItem('lastVisitDate', now.toString());
-  }
-
-  saveVisitCount() {
-    const savedCount = localStorage.getItem('visitCount');
-
-    if (savedCount) {
-      const newCount = Number(savedCount) + 1;
-      localStorage.setItem('visitCount', newCount.toString());
-    } else {
-      localStorage.setItem('visitCount', '1');
-    }
-  }
+export class AppComponent implements OnInit {
+  public isLoading: boolean = true;
+  public liveText: string = '';
+  public myResult = sum(15, 25);
+  public testUpper = formatText('привет, мир', 'uppercase');
+  public testCapitalize = formatText('пРИВЕТ, мИР', 'capitalize');
+  public myFilteredUsers = filteredUsers;
+  public myUsersWithEmails = usersWithEmails;
+  public myUsersStartingWithM = usersStartingWithM;
 
   constructor() {
     this.saveLastVisit();
@@ -73,11 +51,32 @@ export class AppComponent {
     console.log('После очистки:', stringCollection.getAll());
   }
 
-  myResult = sum(15, 25);
+  public ngOnInit(): void {
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 2000);
+  }
 
-  testUpper = formatText('привет, мир', 'uppercase');
-  testCapitalize = formatText('пРИВЕТ, мИР', 'capitalize');
-  myFilteredUsers = filteredUsers;
-  myUsersWithEmails = usersWithEmails;
-  myUsersStartingWithM = usersStartingWithM;
+  public isPrimaryColor(color: Color): boolean {
+    if (color === Color.Red || color === Color.Green || color === Color.Blue) {
+      return true;
+    }
+    return false;
+  }
+
+  private saveLastVisit(): void {
+    const now = new Date();
+    localStorage.setItem('lastVisitDate', now.toString());
+  }
+
+  private saveVisitCount(): void {
+    const savedCount = localStorage.getItem('visitCount');
+
+    if (savedCount) {
+      const newCount = Number(savedCount) + 1;
+      localStorage.setItem('visitCount', newCount.toString());
+    } else {
+      localStorage.setItem('visitCount', '1');
+    }
+  }
 }

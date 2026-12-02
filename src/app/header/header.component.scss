@@ -50,3 +50,68 @@
   font-weight: 400;
   letter-spacing: 0.55em;
 }
+
+.header__timer {
+  color: #fdfdfd;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.header__timer {
+  color: #fdfdfd;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: rgba(26, 62, 62, 0.8);
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.header__counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fdfdfd;
+  font-size: 18px;
+  font-weight: 700;
+
+  button {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid #fdfdfd;
+    background-color: #1a3e3e;
+    color: #fdfdfd;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 0.2s ease,
+      opacity 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: #f2be22;
+      color: #18121e;
+      border-color: #f2be22;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.header__toggle-btn {
+  padding: 8px 14px;
+  background-color: #f2be22;
+  color: #18121e;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
