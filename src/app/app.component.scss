@@ -1,0 +1,109 @@
+.header {
+  background-color: #344653;
+  padding: 20px 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.consultation {
+  background-color: white;
+  color: #344653;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.hero {
+  background:
+    linear-gradient(rgba(20, 40, 50, 0.4), rgba(20, 40, 50, 0.4)),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b');
+  background-size: cover;
+  background-position: center;
+  min-height: 450px;
+  padding: 100px 0;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: normal;
+  text-transform: uppercase;
+  max-width: 650px;
+  margin-bottom: 40px;
+}
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+
+.search-form select,
+.search-form input {
+  padding: 14px;
+  border: 1px solid white;
+  border-radius: 4px;
+  background-color: white;
+  color: #333;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-form button {
+  background-color: #174c45;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-form select,
+.search-form input {
+  padding: 12px;
+  border: 1px solid white;
+  border-radius: 4px;
+  background: transparent;
+  color: white;
+  flex: 1;
+}
+
+.search-form button {
+  background-color: #174c45;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.hero .container {
+  display: block;
+}
