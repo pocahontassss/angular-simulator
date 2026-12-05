@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { postResolver } from './resolvers/post.resolver';
 
 export const POSTS_ROUTES: Routes = [
   {
@@ -15,6 +16,9 @@ export const POSTS_ROUTES: Routes = [
     path: ':id',
     loadComponent: () =>
       import('./components/post-detail/post-detail.component').then((m)=> m.PostDetailComponent),
+    resolve: {
+      post: postResolver
+    }
   },
 ];
 

@@ -1,1 +1,10 @@
-<p>Создание поста</p>
+<div class="post-create">
+  <h1 class="post-create-title">Create post</h1>
+  <form class="create-form" [formGroup]="createForm" (ngSubmit)="createPost()">
+    <label for="create-title">Title</label>
+    <input pInputText id="create-title" formControlName="title" />
+    <label for="create-body">Text</label>
+    <textarea pTextarea id="create-body" formControlName="body"></textarea>
+    <button pButton id="create-submit" type="submit" [disabled]="createForm.invalid">Create</button>
+  </form>
+</div>
