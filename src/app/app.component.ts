@@ -8,7 +8,7 @@ import { MessageType } from '../enums/message-type.enum';
 import { Collection } from './collection';
 import { MessageService } from './message.service';
 import { StorageService } from './storage.service';
-import { Message } from './message.interface'; // <-- ДОБАВИЛИ ИМПОРТ
+import { Message } from './message.interface';
 
 interface Feature {
   icon: string;
@@ -23,27 +23,26 @@ interface Feature {
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  private readonly messageService = inject(MessageService);
-  private readonly storage = inject(StorageService);
+  private readonly messageService: MessageService = inject(MessageService);
+  private readonly storage: StorageService = inject(StorageService);
   
-  readonly MessageType = MessageType;
+  public readonly MessageType: typeof MessageType = MessageType;
 
-  companyName: string = 'РУМТИБЕТ';
-  currentDate: Date = new Date();
-  clickCount: number = 0;
-  showDate: boolean = true;
-  selectedLocation: string = '';
-  selectedDate: string = '';
-  selectedParticipants: string = '';
-  liveInputValue: string = '';
-  isLoading: boolean = true;
+  public companyName: string = 'РУМТИБЕТ';
+  public currentDate: Date = new Date();
+  public clickCount: number = 0;
+  public showDate: boolean = true;
+  public selectedLocation: string = '';
+  public selectedDate: string = '';
+  public selectedParticipants: string = '';
+  public liveInputValue: string = '';
+  public isLoading: boolean = true;
 
-  // ВОТ ТУТ ДОБАВИЛИ ТИПИЗАЦИЮ
-  get messages(): ReadonlyArray<Message> {
+  public get messages(): ReadonlyArray<Message> {
     return this.messageService.messages;
   }
 
-  features: Feature[] = [
+  public features: Feature[] = [
     {
       icon: 'guide-icon',
       title: 'Опытный гид',
@@ -68,57 +67,57 @@ export class AppComponent {
     this.saveLastVisitDate();
     this.saveVisitCount();
 
-    const strings = new Collection<string>(['Привет', 'Мир']);
+    const strings: Collection<string> = new Collection<string>(['Привет', 'Мир']);
     console.log('Строки:', strings.getAll());
     strings.remove(0);
     console.log('После удаления:', strings.getAll());
 
-    const numbers = new Collection<number>([1, 2, 3]);
+    const numbers: Collection<number> = new Collection<number>([1, 2, 3]);
     console.log('Числа:', numbers.getAll());
     numbers.replace(0, 100);
     console.log('После замены:', numbers.getAll());
 
-    setInterval(() => {
+    setInterval((): void => {
       this.currentDate = new Date();
     }, 1000);
 
-    setTimeout(() => {
+    setTimeout((): void => {
       this.isLoading = false;
     }, 2000);
   }
 
-  isPrimaryColor(color: Color): boolean {
+  public isPrimaryColor(color: Color): boolean {
     return [Color.Red, Color.Green, Color.Blue].includes(color);
   }
 
-  saveLastVisitDate(): void {
+  public saveLastVisitDate(): void {
     this.storage.set('lastVisitDate', new Date().toISOString());
   }
 
-  saveVisitCount(): void {
-    const current = this.storage.get<number>('visitCount') || 0;
+  public saveVisitCount(): void {
+    const current: number = this.storage.get<number>('visitCount') || 0;
     this.storage.set('visitCount', current + 1);
   }
 
-  increment(): void {
+  public increment(): void {
     this.clickCount++;
   }
 
-  decrement(): void {
+  public decrement(): void {
     if (this.clickCount > 0) {
       this.clickCount--;
     }
   }
 
-  toggleWidget(): void {
+  public toggleWidget(): void {
     this.showDate = !this.showDate;
   }
 
-  addTestMessage(type: MessageType, title: string): void {
+  public addTestMessage(type: MessageType, title: string): void {
     this.messageService.addMessage(title, 'Message Content', type);
   }
 
-  closeMessage(id: number): void {
+  public closeMessage(id: number): void {
     this.messageService.closeMessage(id);
   }
 }

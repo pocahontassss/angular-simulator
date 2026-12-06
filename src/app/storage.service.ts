@@ -6,21 +6,12 @@ import { Injectable } from '@angular/core';
 export class StorageService {
   
   public set<T>(key: string, value: T): void {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (error: unknown) {
-      console.error('Ошибка сохранения в localStorage', error);
-    }
+    localStorage.setItem(key, JSON.stringify(value));
   }
 
   public get<T>(key: string): T | null {
-    try {
-      const item: string | null = localStorage.getItem(key); 
-      return item ? (JSON.parse(item) as T) : null;
-    } catch (error: unknown) {
-      console.error('Ошибка чтения из localStorage', error);
-      return null;
-    }
+    const item: string | null = localStorage.getItem(key);
+    return item ? (JSON.parse(item) as T) : null;
   }
 
   public remove(key: string): void {

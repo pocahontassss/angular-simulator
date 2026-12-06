@@ -24,7 +24,7 @@
         class="header__button" 
         type="button" 
         id="consultation-button"
-        (click)="addTestMessage(MessageType.Success, 'Успешно!')">
+        (click)="addTestMessage(MessageType.SUCCESS, 'Успешно!')">
         Консультация
       </button>
 
@@ -129,7 +129,7 @@
           type="button" 
           id="search-program-button"
           [disabled]="!selectedLocation || !selectedDate || !selectedParticipants"
-          (click)="addTestMessage(MessageType.Info, 'Поиск запущен')">
+          (click)="addTestMessage(MessageType.INFO, 'Поиск запущен')">
           Найти программу
         </button>
       </div>
@@ -162,7 +162,7 @@
         <button class="features__button" 
           type="button"
           id="program-price-button"
-          (click)="addTestMessage(MessageType.Warning, 'Внимание')">
+          (click)="addTestMessage(MessageType.WARNING, 'Внимание')">
           Стоимость программы
         </button>
       </div>
