@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito Sans', Arial, sans-serif;
+}
+
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+              url('/images/mountain.jpg') center/cover no-repeat;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  gap: 4px;
+}
+
+.logo__text {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav__link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  transition: opacity 0.2s;
+}
+
+.nav__link:hover {
+  opacity: 0.8;
+}
+
+/* Кнопки */
+.btn {
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn--primary {
+  background-color: #fff;
+  color: #000;
+}
+
+.btn--primary:hover {
+  background-color: #132e2e;
+}
+
+.btn--white {
+  background-color: #FDFDFD;
+  color: #1A3E3E;
+  height: 52px;
+}
+
+.btn--white:hover {
+  background-color: #e6e6e6;
+}
+
+/* Главный экран */
+.hero__content {
+  margin-bottom: 80px;
+}
+
+.hero__title {
+  font-size: 50px;
+  line-height: 1.3;
+  font-weight: 400;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  color: #fdfdfd;
+}
+
+/* Форма поиска */
+.search-form {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  padding: 40px 42px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+}
+
+.search-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-form__control {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #E1E3E4;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+}
+
+select.search-form__control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 44px;
+  background-image: url('/images/arrow.svg');
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 20px 20px;
+  cursor: pointer;
+}
+
+.search-form__control option {
+  color: #18121E;
+}
+
+.search-form__hint {
+  font-size: 14px;
+  color: #FDFDFD;
+  padding-left: 8px;
+}
+
+
+/* Блок "О нашем походе" */
+.about {
+  padding: 100px 0;
+  background-color: #ffffff;
+  color: #18121E;
+}
+
+.about__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: center;
+}
+
+/* Левая колонка с наложением фото */
+.about__media {
+  position: relative;
+  height: 526px;
+}
+
+.about__img {
+  width: 350px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 24px;
+  display: block;
+}
+
+.about__img--top {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.about__video-box {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 350px;
+  height: 400px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.about__play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(253, 253, 253, 0.6); 
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px; /* визуальное выравнивание треугольника */
+  transition: transform 0.2s, background 0.2s;
+}
+
+.about__play-btn:hover {
+  background: #fff;
+  color: #000;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Правая колонка с текстом */
+.about__content {
+  width: 580px;
+  height: auto; /* Чтобы контейнер сам подстраивался под контент, без лишней пустоты */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px; /* Ровно 40px и до текста, и до кнопки */
+}
+
+.about__subtitle {
+  font-size: 24px;
+  color: #F2BE22;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.about__title {
+  font-size: 32px;
+  line-height: 34px; /* 2 строки по 34px = 68px */
+  font-weight: 800;
+  color: #18121E;
+}
+
+.about__text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 27px; /* 150% от 18px: 6 строк × 27px = 162px */
+  font-weight: 400;
+  color: #18121E;
+}
+
+.container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.btn--primary {
+  background-color: #1A3E3E;
+  color: #FDFDFD;
+  border: 1px solid #1A3E3E;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.012em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn--tour {
+  padding: 16px 36px;
+}
+
+.btn--primary:hover {
+  background-color: #FDFDFD;
+  color: #1A3E3E;
+}

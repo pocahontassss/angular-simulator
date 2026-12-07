@@ -1,57 +1,57 @@
-import './training';
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
 
+interface Tour {
+  id: number;
+  title: string;
+}
+
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [ CommonModule ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+  styleUrls: ['./app.component.scss'] // или .css, в зависимости от настроек проекта
 })
 export class AppComponent {
+  // Пункт 1: Свойство для интерполяции названия компании
   companyName: string = 'РУМТИБЕТ';
 
+  // Пункт 5: Коллекции с двумя разными источниками данных
+  locationsCollection = new Collection<string>(['Домбай', 'Алтай', 'Камчатка']);
+  toursCollection = new Collection<Tour>([
+    { id: 1, title: 'Озеро в горах' },
+    { id: 2, title: 'Ночь в горах' }
+  ]);
+
   constructor() {
-    // --- Задание 2: Проверка Enum ---
-    console.log('Красный основной?', this.isPrimaryColor(Color.Red));
-    console.log('Желтый основной?', this.isPrimaryColor(Color.Yellow));
-
-    // --- Задание 3: Сохранение даты последнего захода ---
+    // Вызываем методы сохранения в localStorage при инициализации
     this.saveLastVisitDate();
+    this.incrementVisitCount();
 
-    // --- Задание 4: Счётчик количества заходов ---
-    this.trackVisitCount();
-
-    // --- Задание 5: Работа с классом Collection ---
-    const mountains = new Collection<string>(['Эверест', 'Эльбрус', 'Казбек']);
-    console.log('1. Все горы:', mountains.getAll());
-    mountains.replace(1, 'Алтай');
-    console.log('Горы после замены:', mountains.getAll());
-
-    const prices = new Collection<number>([1500, 2500]);
-    console.log('2. Все цены:', prices.getAll());
-    prices.remove(0);
-    console.log('Цены после удаления первой:', prices.getAll());
+    // Пример проверки работы методов (можно посмотреть в консоли браузера)
+    console.log('Является ли Red основным?', this.isPrimaryColor(Color.Red));
+    console.log('Все локации:', this.locationsCollection.getAll());
+    console.log('Первый тур:', this.toursCollection.getItem(0));
   }
 
-  // Задание 2: Проверка основного цвета
+  // Пункт 2: Проверка на основной цвет (RGB)
   isPrimaryColor(color: Color): boolean {
-    return color === Color.Red || color === Color.Green || color === Color.Blue;
+    const primaryColors = [Color.Red, Color.Green, Color.Blue];
+    return primaryColors.includes(color);
   }
 
-  // Задание 3: Сохранить дату захода в localStorage
+  // Пункт 3: Сохранение даты последнего захода
   saveLastVisitDate(): void {
-    const now = new Date().toLocaleString('ru-RU');
-    localStorage.setItem('lastVisitDate', now);
-    console.log('Дата последнего захода сохранена:', now);
+    const currentDate = new Date().toLocaleString();
+    localStorage.setItem('lastVisitDate', currentDate);
   }
 
-  // Задание 4: Увеличить и сохранить количество заходов в localStorage
-  trackVisitCount(): void {
-    const currentCount = Number(localStorage.getItem('visitCount')) || 0;
-    const newCount = currentCount + 1;
-    localStorage.setItem('visitCount', newCount.toString());
-    console.log('Количество заходов на страницу:', newCount);
+  // Пункт 4: Сохранение количества заходов на страницу
+  incrementVisitCount(): void {
+    const currentCount = Number(localStorage.getItem('visitCount') || 0);
+    localStorage.setItem('visitCount', String(currentCount + 1));
   }
 }

@@ -11,7 +11,7 @@ export class Collection<T> {
   }
 
   // 2. Получить определенный элемент коллекции (по индексу)
-  get(index: number): T | undefined {
+  getItem(index: number): T | undefined {
     return this.items[index];
   }
 
@@ -28,7 +28,7 @@ export class Collection<T> {
   }
 
   // 5. Заменить определенный элемент коллекции
-  replace(index: number, newItem: T): void {
+  replaceItem(index: number, newItem: T): void {
     if (index >= 0 && index < this.items.length) {
       this.items[index] = newItem;
     }

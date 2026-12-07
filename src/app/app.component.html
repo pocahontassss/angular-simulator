@@ -1,1 +1,89 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<section class="hero">
+  <div class="container">
+    <!-- Шапка -->
+    <header class="header">
+      <a href="#" class="logo">
+        <img src="images/logo.png" alt="Логотип" class="logo__img">
+      </a>
+      <nav class="nav">
+        <a href="#" class="nav__link">Главная</a>
+        <a href="#" class="nav__link">Про гида</a>
+        <a href="#" class="nav__link">Программа тура</a>
+        <a href="#" class="nav__link">Стоимость</a>
+        <a href="#" class="nav__link">Блог</a>
+        <a href="#" class="nav__link">Контакты</a>
+      </nav>
+
+      <button class="btn btn--primary">Консультация</button>
+    </header>
+
+    <!-- Первый блок (контент) -->
+    <div class="hero__content">
+      <h1 class="hero__title">
+        НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ<br>
+        С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ
+      </h1>
+
+      <form class="search-form">
+        <div class="search-form__group">
+          <select class="search-form__control">
+            <option value="">Локация для тура</option>
+            <option *ngFor="let loc of locationsCollection.getAll()" [value]="loc">
+              {{ loc }}
+            </option>
+          </select>
+          <span class="search-form__hint">выберите из списка</span>
+        </div>
+
+        <div class="search-form__group">
+          <input type="date" class="search-form__control" placeholder="Дата похода">
+          <span class="search-form__hint">укажите дату</span>
+        </div>
+
+        <div class="search-form__group">
+          <select class="search-form__control">
+            <option value="">Участники</option>
+            <option value="4">минимум 4 человека</option>
+            <option value="6">от 6 человек</option>
+          </select>
+          <span class="search-form__hint">выберите из списка</span>
+        </div>
+
+        <button type="submit" class="btn btn--white">Найти программу</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Блок "О нашем походе" -->
+<section class="about">
+  <div class="container about__container">
+    
+    <!-- Левая часть: две картинки с наложением -->
+    <div class="about__media">
+      <img src="images/mountain1-1.jpg" alt="Горы в облаках" class="about__img about__img--top">
+      
+      <div class="about__video-box">
+        <img src="images/mountain-1.jpg" alt="Домик в горах" class="about__img about__img--bottom">
+        <button type="button" class="about__play-btn" aria-label="Смотреть видео">
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+            <path d="M15 9L0.75 17.2272L0.75 0.772758L15 9Z" fill="#1A3E3E"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Правая часть: текст и кнопка -->
+    <div class="about__content">
+      <span class="about__subtitle">о нашем походе</span>
+      <h2 class="about__title">
+        Исследуйте все горные массивы мира вместе с нами
+      </h2>
+      <p class="about__text">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его поисками в классической латинской литературе.
+      </p>
+      <button type="button" class="btn btn--primary btn--tour ">Программа тура</button>
+    </div>
+
+  </div>
+</section>
