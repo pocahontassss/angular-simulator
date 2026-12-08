@@ -1,0 +1,15 @@
+<div class="post-detail">
+  <a class="post-back" id="post-back" routerLink="/posts">Back to posts</a>
+  <h1 class="post-title">{{ post.title }}</h1>
+  <p class="post-body">{{ post.body }}</p>
+  <p class="post-views">Views: {{ post.views }}</p>
+  <ul class="post-tags">
+    @for (tag of post.tags; track tag) {
+      <li class="post-tag">{{ tag }}</li>
+    }
+  </ul>
+  <div class="post-reactions">
+    <span class="post-likes">Likes: {{ post.reactions.likes }}</span>
+    <span class="post-dislikes">Dislikes: {{ post.reactions.dislikes }}</span>
+  </div>
+</div>

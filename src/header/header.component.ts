@@ -69,6 +69,11 @@ export class HeaderComponent {
       name: 'Пользователи',
       link: '/users',
     },
+    {
+      id: 3,
+      name: 'Посты',
+      link: '/posts',
+    },
   ];
 
   constructor() {
