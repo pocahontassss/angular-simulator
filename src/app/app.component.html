@@ -1,89 +1,344 @@
-<section class="hero">
-  <div class="container">
-    <!-- Шапка -->
-    <header class="header">
-      <a href="#" class="logo">
-        <img src="images/logo.png" alt="Логотип" class="logo__img">
-      </a>
-      <nav class="nav">
-        <a href="#" class="nav__link">Главная</a>
-        <a href="#" class="nav__link">Про гида</a>
-        <a href="#" class="nav__link">Программа тура</a>
-        <a href="#" class="nav__link">Стоимость</a>
-        <a href="#" class="nav__link">Блог</a>
-        <a href="#" class="nav__link">Контакты</a>
-      </nav>
-
-      <button class="btn btn--primary">Консультация</button>
-    </header>
-
-    <!-- Первый блок (контент) -->
-    <div class="hero__content">
-      <h1 class="hero__title">
-        НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ<br>
-        С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ
-      </h1>
-
-      <form class="search-form">
-        <div class="search-form__group">
-          <select class="search-form__control">
-            <option value="">Локация для тура</option>
-            <option *ngFor="let loc of locationsCollection.getAll()" [value]="loc">
-              {{ loc }}
-            </option>
-          </select>
-          <span class="search-form__hint">выберите из списка</span>
-        </div>
-
-        <div class="search-form__group">
-          <input type="date" class="search-form__control" placeholder="Дата похода">
-          <span class="search-form__hint">укажите дату</span>
-        </div>
-
-        <div class="search-form__group">
-          <select class="search-form__control">
-            <option value="">Участники</option>
-            <option value="4">минимум 4 человека</option>
-            <option value="6">от 6 человек</option>
-          </select>
-          <span class="search-form__hint">выберите из списка</span>
-        </div>
-
-        <button type="submit" class="btn btn--white">Найти программу</button>
-      </form>
-    </div>
+@if (isLoading) {
+  <!-- Пункт 8: Искусственная загрузка страницы (2 секунды) -->
+  <div class="loader-screen">
+    <div class="loader-spinner"></div>
+    <p class="loader-text">Загрузка...</p>
   </div>
-</section>
+} @else {
+  <!-- Весь основной макет после загрузки -->
 
-<!-- Блок "О нашем походе" -->
-<section class="about">
-  <div class="container about__container">
-    
-    <!-- Левая часть: две картинки с наложением -->
-    <div class="about__media">
-      <img src="images/mountain1-1.jpg" alt="Горы в облаках" class="about__img about__img--top">
-      
-      <div class="about__video-box">
-        <img src="images/mountain-1.jpg" alt="Домик в горах" class="about__img about__img--bottom">
-        <button type="button" class="about__play-btn" aria-label="Смотреть видео">
-          <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
-            <path d="M15 9L0.75 17.2272L0.75 0.772758L15 9Z" fill="#1A3E3E"/>
-          </svg>
-        </button>
+  <!-- =========================================
+       1. Шапка и первый экран (Hero)
+       ========================================= -->
+  <section class="hero">
+    <div class="container">
+      <!-- Шапка -->
+      <header class="header">
+        <a href="#" class="logo">
+          <img src="images/logo.png" alt="{{ companyName }}" class="logo__img">
+        </a>
+
+        <nav class="nav">
+          <a href="#" class="nav__link">Главная</a>
+          <a href="#" class="nav__link">Про гида</a>
+          <a href="#" class="nav__link">Программа тура</a>
+          <a href="#" class="nav__link">Стоимость</a>
+          <a href="#" class="nav__link">Блог</a>
+          <a href="#" class="nav__link">Контакты</a>
+        </nav>
+
+        <!-- Пункты 4, 5, 6: Виджеты в шапке -->
+        <div class="header-widgets">
+          @if (showTimer) {
+            <!-- Пункт 4: Таймер текущей даты и времени -->
+            <span class="header-widgets__timer">{{ currentDateTime }}</span>
+          } @else {
+            <!-- Пункт 5: Счётчик кликов -->
+            <div class="header-widgets__counter">
+              <button
+                type="button"
+                class="counter-btn"
+                (click)="decrementCounter()"
+                [disabled]="clickCount === 0"
+              >-</button>
+              <span class="counter-value">{{ clickCount }}</span>
+              <button
+                type="button"
+                class="counter-btn"
+                (click)="incrementCounter()"
+              >+</button>
+            </div>
+          }
+
+          <!-- Пункт 6: Кнопка переключения режима -->
+          <button type="button" class="btn btn--white btn--widget" (click)="toggleHeaderWidget()">
+            {{ showTimer ? 'Показать счётчик' : 'Показать таймер' }}
+          </button>
+        </div>
+
+        <button type="button" class="btn btn--white">Консультация</button>
+      </header>
+
+      <!-- Первый блок (контент и форма) -->
+      <div class="hero__content">
+        <h1 class="hero__title">
+          НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ<br>
+          С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ
+        </h1>
+
+        <!-- Пункт 2: Форма с двусторонней привязкой и disabled-кнопкой -->
+        <form class="search-form">
+          <div class="search-form__group">
+            <select
+              class="search-form__control"
+              name="location"
+              [(ngModel)]="selectedLocation"
+            >
+              <option value="">Локация для тура</option>
+              @for (loc of locationsCollection.getAll(); track loc) {
+                <option [value]="loc">{{ loc }}</option>
+              }
+            </select>
+            <span class="search-form__hint">выберите из списка</span>
+          </div>
+
+          <div class="search-form__group">
+            <input
+              type="date"
+              class="search-form__control"
+              name="date"
+              [(ngModel)]="selectedDate"
+            >
+            <span class="search-form__hint">укажите дату</span>
+          </div>
+
+          <div class="search-form__group">
+            <select
+              class="search-form__control"
+              name="participants"
+              [(ngModel)]="selectedParticipants"
+            >
+              <option value="">Участники</option>
+              <option value="4">минимум 4 человека</option>
+              <option value="6">от 6 человек</option>
+            </select>
+            <span class="search-form__hint">выберите из списка</span>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn--primary"
+            [disabled]="isSearchFormInvalid()"
+          >
+            Найти программу
+          </button>
+        </form>
+
+        <!-- Пункт 7: Live-input -->
+        <div class="live-input-box">
+          <input
+            type="text"
+            class="search-form__control live-input-box__field"
+            placeholder="Введите заметку для похода..."
+            [(ngModel)]="liveText"
+          >
+          <span class="live-input-box__output">
+            Вы ввели: <strong>{{ liveText || 'пока ничего' }}</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       2. Блок "О нашем походе"
+       ========================================= -->
+  <section class="about">
+    <div class="container about__container">
+      <!-- Левая часть: две картинки с наложением -->
+      <div class="about__media">
+        <img src="images/about-1.jpg" alt="Горы в облаках" class="about__img about__img--top">
+
+        <div class="about__video-box">
+          <img src="images/about-2.jpg" alt="Домик в горах" class="about__img about__img--bottom">
+          <button type="button" class="about__play-btn" aria-label="Смотреть видео">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+              <path d="M15 9L0.75 17.2272L0.75 0.772758L15 9Z" fill="#1A3E3E"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Правая часть: текст и кнопка -->
+      <div class="about__content">
+        <div class="about__header">
+          <span class="about__subtitle">о нашем походе</span>
+          <h2 class="about__title">
+            Исследуйте все горные массивы мира вместе с нами
+          </h2>
+        </div>
+
+        <p class="about__text">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его поисками в классической латинской литературе.
+        </p>
+
+        <button type="button" class="btn btn--primary">Программа тура</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. Блок "Лучшие программы для тебя" (ДЗ-18)
+       ========================================= -->
+  <section class="programs">
+    <div class="container programs__container">
+      <!-- Левая колонка -->
+      <div class="programs__content">
+        <div class="programs__header">
+          <span class="programs__subtitle">наше предложение</span>
+          <h2 class="programs__title">Лучшие программы для тебя</h2>
+        </div>
+
+        <p class="programs__text">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+        </p>
+
+        <!-- Список преимуществ через @for -->
+        <div class="programs__list">
+          @for (item of programFeatures; track item.title) {
+            <div class="program-card">
+              <div class="program-card__icon-box" [style.background-color]="item.bgColor">
+                <img [src]="item.icon" [alt]="item.title" class="program-card__icon">
+              </div>
+              <div class="program-card__info">
+                <h3 class="program-card__title">{{ item.title }}</h3>
+                <p class="program-card__desc">{{ item.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <button type="button" class="btn btn--primary">Стоимость программ</button>
+      </div>
+
+      <!-- Правая колонка: коллаж 510x510 -->
+      <div class="programs__gallery">
+        <img src="images/program-1.png" alt="Программа 1" class="programs__photo programs__photo--tl">
+        <img src="images/program-2.png" alt="Программа 2" class="programs__photo programs__photo--tr">
+        <img src="images/program-3.png" alt="Программа 3" class="programs__photo programs__photo--bl">
+        <img src="images/program-4.png" alt="Программа 4" class="programs__photo programs__photo--br">
+      </div>
+    </div>
+  </section>
+
+
+    <!-- =========================================
+       3.5. Блок "Блог о путешествиях"
+       ========================================= -->
+  <section class="blog">
+    <div class="container blog__container">
+      <div class="blog__header">
+        <span class="blog__subtitle">делимся впечатлениями</span>
+        <h2 class="blog__title">Блог о путешествиях</h2>
+      </div>
+
+      <!-- Сетка 1180x648 из 4 карточек через @for -->
+      <div class="blog__grid">
+        @for (post of blogPosts; track post.title) {
+          <article class="blog-card">
+            <img [src]="post.image" [alt]="post.title" class="blog-card__img">
+
+            <div class="blog-card__body">
+              <div class="blog-card__top">
+                <h3 class="blog-card__title">{{ post.title }}</h3>
+                <p class="blog-card__desc">{{ post.description }}</p>
+              </div>
+
+              <div class="blog-card__footer">
+                <span class="blog-card__date">{{ post.date }}</span>
+                <a href="#" class="blog-card__link">читать статью</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <button type="button" class="btn btn--primary blog__btn">Другие материалы</button>
+    </div>
+  </section>
+
+
+    <!-- =========================================
+       4. Подвал сайта (Footer) с блоком рассылки
+       ========================================= -->
+  <footer class="footer">
+    <!-- Плавающая белая карточка рассылки -->
+    <div class="container">
+      <div class="newsletter">
+        <div class="newsletter__info">
+          <span class="newsletter__subtitle">актуально</span>
+          <h2 class="newsletter__title">
+            Получайте полезные<br>
+            рассылки о путешествиях
+          </h2>
+        </div>
+
+        <div class="newsletter__form-box">
+          <label for="newsletter-email" class="newsletter__label">Введите e-mail адрес</label>
+          <form class="newsletter__form">
+            <input
+              id="newsletter-email"
+              type="email"
+              class="newsletter__input"
+              placeholder="name@domain.com"
+            >
+            <button type="submit" class="btn btn--primary newsletter__btn">
+              Подписаться на новости
+            </button>
+          </form>
+          <p class="newsletter__policy">
+            подписываясь на новости, вы автоматически соглашаетесь с
+            <a href="#">условиями обработки персональных данных</a> и
+            <a href="#">правилами рекламных рассылок</a>
+          </p>
+        </div>
       </div>
     </div>
 
-    <!-- Правая часть: текст и кнопка -->
-    <div class="about__content">
-      <span class="about__subtitle">о нашем походе</span>
-      <h2 class="about__title">
-        Исследуйте все горные массивы мира вместе с нами
-      </h2>
-      <p class="about__text">
-        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его поисками в классической латинской литературе.
-      </p>
-      <button type="button" class="btn btn--primary btn--tour ">Программа тура</button>
+    <!-- Основная тёмно-зелёная часть футера -->
+    <div class="footer__main">
+      <div class="container footer__container">
+        <!-- Колонка 1: О компании -->
+        <div class="footer__col footer__col--about">
+          <h3 class="footer__title">Компания «РумТибет»</h3>
+          <p class="footer__text">
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.
+          </p>
+          <div class="footer__contacts">
+            <a href="mailto:info@domain.com" class="footer__contact-link">info&#64;domain.com</a>
+            <a href="tel:+71234567890" class="footer__contact-link">+7 (123) 456-78-90</a>
+          </div>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-link" aria-label="Telegram">TG</a>
+            <a href="#" class="footer__social-link" aria-label="VK">VK</a>
+            <a href="#" class="footer__social-link" aria-label="Pinterest">P</a>
+            <a href="#" class="footer__social-link" aria-label="Skype">S</a>
+          </div>
+        </div>
+
+        <!-- Колонка 2: Наши услуги -->
+        <div class="footer__col">
+          <h3 class="footer__title">Наши услуги</h3>
+          <ul class="footer__list">
+            <li><a href="#" class="footer__link">&rsaquo; Прогулки в горы летом</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Зимние походы в горы</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Посещение храмов в горах</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Экстремальные виды туризма</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Походы в джунглях Амазонии</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Поездка в Африку</a></li>
+          </ul>
+        </div>
+
+        <!-- Колонка 3: Важно для путешествий -->
+        <div class="footer__col">
+          <h3 class="footer__title">Важно для путешествий</h3>
+          <ul class="footer__list">
+            <li><a href="#" class="footer__link">&rsaquo; Как собрать в долгий поход?</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Жизненно важные предметы для похода</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Медицинская страховка, гарантии безопасности</a></li>
+            <li><a href="#" class="footer__link">&rsaquo; Если вы врач - загляните сюда</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-  </div>
-</section>
+    <!-- Самая нижняя тёмная полоса -->
+    <div class="footer__bottom">
+      <div class="container footer__bottom-container">
+        <span>ИП Константинопольский К.К., 2023</span>
+        <a href="#" class="footer__bottom-link">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+}

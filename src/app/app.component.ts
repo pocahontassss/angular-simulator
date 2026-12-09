@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms'; // Обязательно для [(ngModel)]
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
 
@@ -8,50 +9,184 @@ interface Tour {
   title: string;
 }
 
+interface ProgramFeature {
+  icon: string;
+  bgColor: string;
+  title: string;
+  description: string;
+}
+
+interface BlogPost {
+  image: string;
+  title: string;
+  description: string;
+  date: string;
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ CommonModule ],
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'] // или .css, в зависимости от настроек проекта
+  styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
-  // Пункт 1: Свойство для интерполяции названия компании
-  companyName: string = 'РУМТИБЕТ';
+export class AppComponent implements OnInit, OnDestroy {
+  // === 1. PUBLIC СВОЙСТВА ===
+  public companyName: string = 'РУМТИБЕТ';
+    public blogPosts: BlogPost[] = [
+    {
+      image: 'images/blog-1.png',
+      title: 'Красивая Италия, какая она в реальности?',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+      date: '01/04/2023'
+    },
+    {
+      image: 'images/blog-2.png',
+      title: 'Долой сомнения! Весь мир открыт для вас!',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации ... независимые способы реализации соответствующих...',
+      date: '01/04/2023'
+    },
+    {
+      image: 'images/blog-3.png',
+      title: 'Как подготовиться к путешествию в одиночку?',
+      description: 'Для современного мира базовый вектор развития предполагает.',
+      date: '01/04/2023'
+    },
+    {
+      image: 'images/blog-4.png',
+      title: 'Индия ... летим?',
+      description: 'Для современного мира базовый.',
+      date: '01/04/2023'
+    }
+  ];
 
-  // Пункт 5: Коллекции с двумя разными источниками данных
-  locationsCollection = new Collection<string>(['Домбай', 'Алтай', 'Камчатка']);
-  toursCollection = new Collection<Tour>([
+
+  // Из ДЗ-17: Коллекции
+  public locationsCollection = new Collection<string>(['Домбай', 'Алтай', 'Камчатка']);
+  public toursCollection = new Collection<Tour>([
     { id: 1, title: 'Озеро в горах' },
     { id: 2, title: 'Ночь в горах' }
   ]);
 
+  // Пункт 2: Двусторонняя привязка для формы поиска
+  public selectedLocation: string = '';
+  public selectedDate: string = '';
+  public selectedParticipants: string = '';
+
+  // Пункт 4: Таймер текущей даты и времени
+  public currentDateTime: string = '';
+
+  // Пункт 5: Счётчик кликов
+  public clickCount: number = 0;
+
+  // Пункт 6: Переключатель между таймером (true) и счётчиком (false)
+  public showTimer: boolean = true;
+
+  // Пункт 7: Live-input
+  public liveText: string = '';
+
+  // Пункт 8: Искусственная загрузка страницы
+  public isLoading: boolean = true;
+
+  // Пункт 1: Массив для @for
+  public programFeatures: ProgramFeature[] = [
+    {
+      icon: 'images/icon-guide.png',
+      bgColor: '#E5F6EE',
+      title: 'Опытный гид',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
+    },
+    {
+      icon: 'images/icon-shield.png',
+      bgColor: '#E3F0FB',
+      title: 'Безопасный поход',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
+    },
+    {
+      icon: 'images/icon-price.png',
+      bgColor: '#FDF3D7',
+      title: 'Лояльные цены',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
+    }
+  ];
+
+  // === 2. PRIVATE СВОЙСТВА ===
+  private timerId: ReturnType<typeof setInterval> | null = null;
+
+  // === 3. КОНСТРУКТОР И МЕТОДЫ ЖИЗНЕННОГО ЦИКЛА ===
   constructor() {
-    // Вызываем методы сохранения в localStorage при инициализации
     this.saveLastVisitDate();
     this.incrementVisitCount();
-
-    // Пример проверки работы методов (можно посмотреть в консоли браузера)
-    console.log('Является ли Red основным?', this.isPrimaryColor(Color.Red));
-    console.log('Все локации:', this.locationsCollection.getAll());
-    console.log('Первый тур:', this.toursCollection.getItem(0));
   }
 
-  // Пункт 2: Проверка на основной цвет (RGB)
-  isPrimaryColor(color: Color): boolean {
+  public ngOnInit(): void {
+    this.startClock();
+    this.startFakeLoader();
+  }
+
+  public ngOnDestroy(): void {
+    if (this.timerId) {
+      clearInterval(this.timerId);
+    }
+  }
+
+  // === 4. PUBLIC МЕТОДЫ ===
+  // Пункт 2: Проверка, заполнены ли все поля формы
+  public isSearchFormInvalid(): boolean {
+    return !this.selectedLocation || !this.selectedDate || !this.selectedParticipants;
+  }
+
+  // Пункт 5: Увеличение и уменьшение счётчика
+  public incrementCounter(): void {
+    this.clickCount++;
+  }
+
+  public decrementCounter(): void {
+    if (this.clickCount > 0) {
+      this.clickCount--;
+    }
+  }
+
+  // Пункт 6: Переключение режима в шапке
+  public toggleHeaderWidget(): void {
+    this.showTimer = !this.showTimer;
+  }
+
+  // Из ДЗ-17: Проверка основного цвета
+  public isPrimaryColor(color: Color): boolean {
     const primaryColors = [Color.Red, Color.Green, Color.Blue];
     return primaryColors.includes(color);
   }
 
-  // Пункт 3: Сохранение даты последнего захода
-  saveLastVisitDate(): void {
+  // === 5. PRIVATE МЕТОДЫ ===
+  // Пункт 4: Запуск часов
+  private startClock(): void {
+    this.updateTime();
+    this.timerId = setInterval(() => {
+      this.updateTime();
+    }, 1000);
+  }
+
+  private updateTime(): void {
+    this.currentDateTime = new Date().toLocaleString('ru-RU');
+  }
+
+  // Пункт 8: Искусственная загрузка 2 секунды
+  private startFakeLoader(): void {
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 2000);
+  }
+
+  // Из ДЗ-17: Сохранение в localStorage
+  private saveLastVisitDate(): void {
     const currentDate = new Date().toLocaleString();
     localStorage.setItem('lastVisitDate', currentDate);
   }
 
-  // Пункт 4: Сохранение количества заходов на страницу
-  incrementVisitCount(): void {
+  private incrementVisitCount(): void {
     const currentCount = Number(localStorage.getItem('visitCount') || 0);
     localStorage.setItem('visitCount', String(currentCount + 1));
   }
 }
+
