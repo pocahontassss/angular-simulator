@@ -25,24 +25,23 @@ interface Feature {
 export class AppComponent {
   private readonly messageService: MessageService = inject(MessageService);
   private readonly storage: StorageService = inject(StorageService);
-  
-  public readonly MessageType: typeof MessageType = MessageType;
+  readonly MessageType: typeof MessageType = MessageType;
 
-  public companyName: string = 'РУМТИБЕТ';
-  public currentDate: Date = new Date();
-  public clickCount: number = 0;
-  public showDate: boolean = true;
-  public selectedLocation: string = '';
-  public selectedDate: string = '';
-  public selectedParticipants: string = '';
-  public liveInputValue: string = '';
-  public isLoading: boolean = true;
+  companyName: string = 'РУМТИБЕТ';
+  currentDate: Date = new Date();
+  clickCount: number = 0;
+  showDate: boolean = true;
+  selectedLocation: string = '';
+  selectedDate: string = '';
+  selectedParticipants: string = '';
+  liveInputValue: string = '';
+  isLoading: boolean = true;
 
-  public get messages(): ReadonlyArray<Message> {
+  get messages(): ReadonlyArray<Message> {
     return this.messageService.messages;
   }
 
-  public features: Feature[] = [
+  features: Feature[] = [
     {
       icon: 'guide-icon',
       title: 'Опытный гид',
@@ -85,39 +84,38 @@ export class AppComponent {
       this.isLoading = false;
     }, 2000);
   }
-
-  public isPrimaryColor(color: Color): boolean {
+  isPrimaryColor(color: Color): boolean {
     return [Color.Red, Color.Green, Color.Blue].includes(color);
   }
 
-  public saveLastVisitDate(): void {
+  saveLastVisitDate(): void {
     this.storage.set('lastVisitDate', new Date().toISOString());
   }
 
-  public saveVisitCount(): void {
+  saveVisitCount(): void {
     const current: number = this.storage.get<number>('visitCount') || 0;
     this.storage.set('visitCount', current + 1);
   }
 
-  public increment(): void {
+  increment(): void {
     this.clickCount++;
   }
 
-  public decrement(): void {
+  decrement(): void {
     if (this.clickCount > 0) {
       this.clickCount--;
     }
   }
 
-  public toggleWidget(): void {
+  toggleWidget(): void {
     this.showDate = !this.showDate;
   }
 
-  public addTestMessage(type: MessageType, title: string): void {
+  addTestMessage(type: MessageType, title: string): void {
     this.messageService.addMessage(title, 'Message Content', type);
   }
 
-  public closeMessage(id: number): void {
+  closeMessage(id: number): void {
     this.messageService.closeMessage(id);
   }
 }
