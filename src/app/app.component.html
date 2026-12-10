@@ -1,3 +1,77 @@
-<app-hero></app-hero>
-<app-about></app-about>
+@if (isLoading) {
+  <div class="loader-screen">
+    <div class="spinner"></div>
+  </div>
+} @else {
+  <app-hero></app-hero>
+  <app-about></app-about>
+  <app-programs></app-programs>
+
+  <app-destinations></app-destinations>
+  <app-blog></app-blog>
+
+  <section class="live-input-section">
+    <div class="container live-input-box">
+      <input type="text" placeholder="Введите текст..." [(ngModel)]="liveText" name="liveText" />
+      <p>
+        Вы ввели: <span>{{ liveText }}</span>
+      </p>
+    </div>
+  </section>
+}
+
+<ng-template #toastTemplate let-msg>
+  <div class="toast" [ngClass]="msg.type">
+    <div class="toast-icon">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M6 3h12l4 6-10 13L2 9Z"></path>
+        <path d="M11 3 8 9l4 13 4-13-3-6"></path>
+        <path d="M2 9h20"></path>
+      </svg>
+    </div>
+
+    <div class="toast-content">
+      <strong>
+        {{
+          msg.type === MessageType.Success
+            ? 'Success'
+            : msg.type === MessageType.Info
+              ? 'Info'
+              : msg.type === MessageType.Warn
+                ? 'Warn'
+                : 'Error'
+        }}
+      </strong>
+      <p>{{ msg.text }}</p>
+    </div>
+
+    <button class="close-btn" (click)="messageService.closeMessage(msg.id)">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</ng-template>
+
+<div class="toast-container">
+  <ng-container *ngFor="let message of messageService.getMessages()">
+    <ng-container *ngTemplateOutlet="toastTemplate; context: { $implicit: message }"></ng-container>
+  </ng-container>
+</div>
 

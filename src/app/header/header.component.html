@@ -16,6 +16,22 @@
       </ul>
     </nav>
 
-    <button class="btn-consult">Консультация</button>
+    <button type="button" class="header__toggle-btn" (click)="toggleView()">
+      {{ isTimerVisible ? 'Показать счётчик' : 'Показать таймер' }}
+    </button>
+
+    @if (isTimerVisible) {
+      <div class="header__timer">
+        {{ currentDate | date: 'dd.MM.yyyy HH:mm:ss' }}
+      </div>
+    } @else {
+      <div class="header__counter">
+        <button type="button" (click)="decrement()" [disabled]="count === 0">-</button>
+        <span>{{ count }}</span>
+        <button type="button" (click)="increment()">+</button>
+      </div>
+    }
+
+    <button class="btn-consult" (click)="onConsultationClick()">Консультация</button>
   </div>
 </header>

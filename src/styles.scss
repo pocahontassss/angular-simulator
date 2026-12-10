@@ -27,3 +27,10 @@ body {
   margin: 0 auto;
   padding: 0 15px;
 }
+
+:root {
+  --color-primary: rgba(242, 190, 34, 1);
+  --color-secondary: rgba(24, 18, 30, 1);
+  --color-text-main: rgba(0, 0, 0, 1);
+  --color-btn: rgba(26, 62, 62, 1);
+}
