@@ -3,6 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; // Обязательно для [(ngModel)]
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
+import { MessageType } from '../enums/MessageType';
+import { StorageService } from './services/storage.service';
+import { MessageService } from './services/message.service';
+
 
 interface Tour {
   id: number;
@@ -23,6 +27,14 @@ interface BlogPost {
   date: string;
 }
 
+interface PopularTour {
+  image: string;
+  rating: string;
+  title: string;
+  subtitle: string;
+  price: string;
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -30,8 +42,12 @@ interface BlogPost {
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
+
+
 export class AppComponent implements OnInit, OnDestroy {
   // === 1. PUBLIC СВОЙСТВА ===
+  public readonly MessageType = MessageType; 
+
   public companyName: string = 'РУМТИБЕТ';
     public blogPosts: BlogPost[] = [
     {
@@ -59,6 +75,31 @@ export class AppComponent implements OnInit, OnDestroy {
       date: '01/04/2023'
     }
   ];
+
+      public popularTours: PopularTour[] = [
+    {
+      image: 'images/popular-1.png',
+      rating: '4.9',
+      title: 'Озеро возле гор',
+      subtitle: 'романтическое приключение',
+      price: '480 $'
+    },
+    {
+      image: 'images/popular-2.png',
+      rating: '4.5',
+      title: 'Ночь в горах',
+      subtitle: 'в компании друзей',
+      price: '500 $'
+    },
+    {
+      image: 'images/popular-3.png',
+      rating: '5.0',
+      title: 'Растяжка в горах',
+      subtitle: 'для тех, кто заботится о себе',
+      price: '230 $'
+    }
+   ];
+  
 
 
   // Из ДЗ-17: Коллекции
@@ -114,10 +155,13 @@ export class AppComponent implements OnInit, OnDestroy {
   private timerId: ReturnType<typeof setInterval> | null = null;
 
   // === 3. КОНСТРУКТОР И МЕТОДЫ ЖИЗНЕННОГО ЦИКЛА ===
-  constructor() {
+  constructor(
+    private storageService: StorageService,
+    public messageService: MessageService
+  ) {
     this.saveLastVisitDate();
     this.incrementVisitCount();
-  }
+  } 
 
   public ngOnInit(): void {
     this.startClock();

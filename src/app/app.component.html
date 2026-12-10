@@ -1,3 +1,39 @@
+<!-- 1. Сначала ставим контейнер уведомлений и ng-template (самая верхняя строка) -->
+<div class="toast-container">
+  @for (msg of messageService.getMessages(); track msg.id) {
+    <ng-container
+      *ngTemplateOutlet="messageTemplate; context: { $implicit: msg }"
+    ></ng-container>
+  }
+</div>
+
+<ng-template #messageTemplate let-message>
+  <div class="toast" [ngClass]="'toast--' + message.title.toLowerCase()">
+    <div class="toast__icon">
+      @if (message.title === MessageType.Success) { ✓ }
+      @else if (message.title === MessageType.Info) { i }
+      @else if (message.title === MessageType.Warn) { ! }
+      @else { ✕ }
+    </div>
+
+    <div class="toast__content">
+      <div class="toast__title">{{ message.title }}</div>
+      <div class="toast__text">{{ message.text }}</div>
+    </div>
+
+    <button
+      type="button"
+      class="toast__close"
+      (click)="messageService.closeMessage(message.id)"
+      aria-label="Закрыть"
+    >
+      &times;
+    </button>
+  </div>
+</ng-template>
+
+
+
 @if (isLoading) {
   <!-- Пункт 8: Искусственная загрузка страницы (2 секунды) -->
   <div class="loader-screen">
@@ -51,12 +87,12 @@
           }
 
           <!-- Пункт 6: Кнопка переключения режима -->
-          <button type="button" class="btn btn--white btn--widget" (click)="toggleHeaderWidget()">
+          <button type="button" class="btn btn--white btn--widget" (click)="toggleHeaderWidget()">            
             {{ showTimer ? 'Показать счётчик' : 'Показать таймер' }}
           </button>
         </div>
-
-        <button type="button" class="btn btn--white">Консультация</button>
+         
+        <button type="button" class="btn btn--white" (click)="messageService.addMessage('Заявка на консультацию принята!', MessageType.Success)">Консультация</button>
       </header>
 
       <!-- Первый блок (контент и форма) -->
@@ -109,7 +145,9 @@
             type="submit"
             class="btn btn--primary"
             [disabled]="isSearchFormInvalid()"
-          >
+            (click)="messageService.addMessage('Подбираем программы по вашему запросу...', MessageType.Info)"
+
+      >
             Найти программу
           </button>
         </form>
@@ -162,7 +200,8 @@
           Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его поисками в классической латинской литературе.
         </p>
 
-        <button type="button" class="btn btn--primary">Программа тура</button>
+        <button type="button" class="btn btn--primary" (click)="messageService.addMessage('Осталось мало мест на ближайший тур!', MessageType.Warn)">Программа тура</button>
+
       </div>
     </div>
   </section>
@@ -198,7 +237,7 @@
           }
         </div>
 
-        <button type="button" class="btn btn--primary">Стоимость программ</button>
+        <button type="button" class="btn btn--primary" (click)="messageService.addMessage('Ошибка загрузки прайс-листа.', MessageType.Error)">Стоимость программ</button>
       </div>
 
       <!-- Правая колонка: коллаж 510x510 -->
@@ -210,6 +249,44 @@
       </div>
     </div>
   </section>
+
+
+  <!-- Блок "Популярные направления" -->
+<section class="popular">
+  <div class="container popular__container">
+    <div class="popular__header">
+      <span class="popular__subtitle">по версии отдыхающих</span>
+      <h2 class="popular__title">Популярные направления</h2>
+    </div>
+
+    <div class="popular__grid">
+      @for (tour of popularTours; track tour.title) {
+        <div class="popular-card" [style.background-image]="'url(' + tour.image + ')'">
+          <div class="popular-card__rating">
+            <span class="popular-card__star">&#9733;</span>
+            <span>{{ tour.rating }}</span>
+          </div>
+
+          <div class="popular-card__overlay">
+            <div class="popular-card__info">
+              <h3 class="popular-card__title">{{ tour.title }}</h3>
+              <p class="popular-card__subtitle">{{ tour.subtitle }}</p>
+            </div>
+            <div class="popular-card__price">{{ tour.price }}</div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="btn btn--primary"
+      (click)="messageService.addMessage('Рейтинг направлений обновлён!', MessageType.Success)"
+    >
+      Рейтинг направлений
+    </button>
+  </div>
+</section> 
 
 
     <!-- =========================================
@@ -341,4 +418,4 @@
     </div>
   </footer>
 
-}
+} 
