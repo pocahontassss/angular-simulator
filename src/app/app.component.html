@@ -1,1 +1,49 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<header class="header">
+  <div class="header__container">
+    <div class="header__brand">
+      <img src="/images/icon-logo.png" alt="Логотип компании Румтибет" class="header__logo" />
+      <h1 class="header__title">{{ companyName }}</h1>
+    </div>
+    <nav class="header__nav">
+      <a href="#home">Главная</a>
+      <a href="#">Про гида</a>
+      <a href="#">Программа тура</a>
+      <a href="#">Стоимость</a>
+      <a href="#">Блог</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <button class="header__button">Консультация</button>
+  </div>
+</header>
+
+<section class="main-info">
+  <div class="banner">
+    <div class="banner__content">
+      <h2 class="banner__title">
+        Насладись прогулкой в горах<br />
+        с командой единомышленников
+      </h2>
+    </div>
+    <form class="banner__form">
+      <div class="banner__form-fields">
+        <div class="list-locations">
+          <select>
+            <option value="Локация для тура">Локация для тура</option>
+          </select>
+          <p class="field-labels">выберите из списка</p>
+        </div>
+        <div class="date-hike">
+          <input type="date" placeholder="Дата похода" />
+          <p class="field-labels">укажите дату</p>
+        </div>
+        <div class="participants">
+          <select>
+            <option>Участники</option>
+          </select>
+          <p class="field-labels">выберите из списка</p>
+        </div>
+        <button class="info-btn">Найти программу</button>
+      </div>
+    </form>
+  </div>
+</section>
