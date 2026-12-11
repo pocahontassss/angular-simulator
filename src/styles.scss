@@ -3,6 +3,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: 'Nunito Sans', sans-serif;
 }
 
 body {
@@ -12,3 +13,49 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   Единые стили для кнопок
+   ========================================= */
+
+.btn {
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Тёмно-зелёная кнопка ("Найти программу", "Программа тура", "Стоимость программ") */
+.btn--primary {
+  padding: 16px 36px;
+  background-color: #1A3E3E;
+  color: #FDFDFD;
+  border: 1px solid #1A3E3E;
+}
+
+.btn--primary:hover {
+  background-color: #FDFDFD;
+  color: #1A3E3E;
+}
+
+/* Белая кнопка ("Консультация" в шапке) */
+.btn--white {
+  padding: 12px 24px;
+  background-color: #FDFDFD;
+  color: #1A3E3E;
+  border: 1px solid #FDFDFD;
+}
+
+.btn--white:hover {
+  background-color: #1A3E3E;
+  color: #FDFDFD;
+  border-color: #1A3E3E;
+}

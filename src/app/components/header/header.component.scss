@@ -1,0 +1,80 @@
+.header {
+  background-color: #1a3e3e;
+  padding: 16px 0;
+}
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav,
+.header-widgets {
+  display: contents;
+}
+
+.nav__link {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: 1px; //Пользователи
+
+  &:hover {
+    color: #f2be22;
+  }
+
+  &--active {
+    color: #f2be22 !important;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  &--wide {
+    letter-spacing: 7px; // Главная 
+  }
+}
+
+.header-widgets__timer,
+.header-widgets__counter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #ffffff;
+}
+
+.counter-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid #ffffff;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #ffffff;
+    color: #1a3e3e;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.counter-value {
+  min-width: 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}

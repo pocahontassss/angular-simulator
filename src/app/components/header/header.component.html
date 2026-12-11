@@ -1,0 +1,58 @@
+<header class="header">
+  <div class="container header__container">
+    <a routerLink="/" class="logo">
+      <img src="images/logo.png" alt="{{ companyName }}" class="logo__img">
+    </a>
+
+    <!-- Пункт 4 ДЗ: навигация через @for -->
+    <nav class="nav">
+  @for (item of navItems; track item.path) {
+    <a
+      [routerLink]="item.path"
+      routerLinkActive="nav__link--active"
+      [routerLinkActiveOptions]="{ exact: item.exact }"
+      class="nav__link"
+      [class.nav__link--wide]="item.isWide"
+    >
+      {{ item.label }}
+    </a>
+  }
+</nav>
+
+
+    <!-- Виджеты в шапке -->
+    <div class="header-widgets">
+      @if (showTimer) {
+        <span class="header-widgets__timer">{{ currentDateTime }}</span>
+      } @else {
+        <div class="header-widgets__counter">
+          <button
+            type="button"
+            class="counter-btn"
+            (click)="decrementCounter()"
+            [disabled]="clickCount === 0"
+          >-</button>
+          <span class="counter-value">{{ clickCount }}</span>
+          <button
+            type="button"
+            class="counter-btn"
+            (click)="incrementCounter()"
+          >+</button>
+        </div>
+      }
+
+      <button type="button" class="btn btn--white btn--widget" (click)="toggleHeaderWidget()">
+        {{ showTimer ? 'Показать счётчик' : 'Показать таймер' }}
+      </button>
+    </div>
+
+    <!-- Вызов нового метода showSuccess вместо приватного addMessage -->
+    <button
+      type="button"
+      class="btn btn--white"
+      (click)="messageService.showSuccess('Заявка на консультацию принята!')"
+    >
+      Консультация
+    </button>
+  </div>
+</header>

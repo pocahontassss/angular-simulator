@@ -1,0 +1,237 @@
+<!-- =========================================
+       1. Шапка и первый экран (Hero)
+       ========================================= -->
+  <section class="hero">
+    <div class="container">
+      
+
+      <!-- Первый блок (контент и форма) -->
+      <div class="hero__content">
+        <h1 class="hero__title">
+          Насладись прогулкой в горах<br>
+          с командой единомышленников
+        </h1>
+
+        <!-- Пункт 2: Форма с двусторонней привязкой и disabled-кнопкой -->
+        <form class="search-form">
+          <div class="search-form__group">
+            <select
+              class="search-form__control"
+              name="location"
+              [(ngModel)]="selectedLocation"
+            >
+              <option value="">Локация для тура</option>
+              @for (loc of locationsCollection.getAll(); track loc) {
+                <option [value]="loc">{{ loc }}</option>
+              }
+            </select>
+            <span class="search-form__hint">выберите из списка</span>
+          </div>
+
+          <div class="search-form__group">
+            <input
+              type="date"
+              class="search-form__control"
+              name="date"
+              [(ngModel)]="selectedDate"
+            >
+            <span class="search-form__hint">укажите дату</span>
+          </div>
+
+          <div class="search-form__group">
+            <select
+              class="search-form__control"
+              name="participants"
+              [(ngModel)]="selectedParticipants"
+            >
+              <option value="">Участники</option>
+              <option value="4">минимум 4 человека</option>
+              <option value="6">от 6 человек</option>
+            </select>
+            <span class="search-form__hint">выберите из списка</span>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn--primary"
+            [disabled]="isSearchFormInvalid()"
+            (click)="messageService.showInfo('Подбираем программы по вашему запросу...')"
+
+      >
+            Найти программу
+          </button>
+        </form>
+
+        <!-- Пункт 7: Live-input -->
+        <div class="live-input-box">
+          <input
+            type="text"
+            class="search-form__control live-input-box__field"
+            placeholder="Введите заметку для похода..."
+            [(ngModel)]="liveText"
+          >
+          <span class="live-input-box__output">
+            Вы ввели: <strong>{{ liveText || 'пока ничего' }}</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       2. Блок "О нашем походе"
+       ========================================= -->
+  <section class="about">
+    <div class="container about__container">
+      <!-- Левая часть: две картинки с наложением -->
+      <div class="about__media">
+        <img src="images/about-1.jpg" alt="Горы в облаках" class="about__img about__img--top">
+
+        <div class="about__video-box">
+          <img src="images/about-2.jpg" alt="Домик в горах" class="about__img about__img--bottom">
+          <button type="button" class="about__play-btn" aria-label="Смотреть видео">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+              <path d="M15 9L0.75 17.2272L0.75 0.772758L15 9Z" fill="#1A3E3E"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Правая часть: текст и кнопка -->
+      <div class="about__content">
+        <div class="about__header">
+          <span class="about__subtitle">о нашем походе</span>
+          <h2 class="about__title">
+            Исследуйте все горные массивы мира вместе с нами
+          </h2>
+        </div>
+
+        <p class="about__text">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его поисками в классической латинской литературе.
+        </p>
+
+        <button type="button" class="btn btn--primary" (click)="messageService.showWarn('Осталось мало мест на ближайший тур!')">Программа тура</button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. Блок "Лучшие программы для тебя" (ДЗ-18)
+       ========================================= -->
+  <section class="programs">
+    <div class="container programs__container">
+      <!-- Левая колонка -->
+      <div class="programs__content">
+        <div class="programs__header">
+          <span class="programs__subtitle">наше предложение</span>
+          <h2 class="programs__title">Лучшие программы для тебя</h2>
+        </div>
+
+        <p class="programs__text">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+        </p>
+
+        <!-- Список преимуществ через @for -->
+        <div class="programs__list">
+          @for (item of programFeatures; track item.title) {
+            <div class="program-card">
+              <div class="program-card__icon-box" [style.background-color]="item.bgColor">
+                <img [src]="item.icon" [alt]="item.title" class="program-card__icon">
+              </div>
+              <div class="program-card__info">
+                <h3 class="program-card__title">{{ item.title }}</h3>
+                <p class="program-card__desc">{{ item.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <button type="button" class="btn btn--primary" (click)="messageService.showError('Ошибка загрузки прайс-листа.')">Стоимость программ</button>
+      </div>
+
+      <!-- Правая колонка: коллаж 510x510 -->
+      <div class="programs__gallery">
+        <img src="images/program-1.png" alt="Программа 1" class="programs__photo programs__photo--tl">
+        <img src="images/program-2.png" alt="Программа 2" class="programs__photo programs__photo--tr">
+        <img src="images/program-3.png" alt="Программа 3" class="programs__photo programs__photo--bl">
+        <img src="images/program-4.png" alt="Программа 4" class="programs__photo programs__photo--br">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Блок "Популярные направления" -->
+<section class="popular">
+  <div class="container popular__container">
+    <div class="popular__header">
+      <span class="popular__subtitle">по версии отдыхающих</span>
+      <h2 class="popular__title">Популярные направления</h2>
+    </div>
+
+    <div class="popular__grid">
+      @for (tour of popularTours; track tour.title) {
+        <div class="popular-card" [style.background-image]="'url(' + tour.image + ')'">
+          <div class="popular-card__rating">
+            <span class="popular-card__star">&#9733;</span>
+            <span>{{ tour.rating }}</span>
+          </div>
+
+          <div class="popular-card__overlay">
+            <div class="popular-card__info">
+              <h3 class="popular-card__title">{{ tour.title }}</h3>
+              <p class="popular-card__subtitle">{{ tour.subtitle }}</p>
+            </div>
+            <div class="popular-card__price">{{ tour.price }}</div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="btn btn--primary"
+      (click)="messageService.showSuccess('Рейтинг направлений обновлён!')"
+    >
+      Рейтинг направлений
+    </button>
+  </div>
+</section> 
+
+
+    <!-- =========================================
+       3.5. Блок "Блог о путешествиях"
+       ========================================= -->
+  <section class="blog">
+    <div class="container blog__container">
+      <div class="blog__header">
+        <span class="blog__subtitle">делимся впечатлениями</span>
+        <h2 class="blog__title">Блог о путешествиях</h2>
+      </div>
+
+      <!-- Сетка 1180x648 из 4 карточек через @for -->
+      <div class="blog__grid">
+        @for (post of blogPosts; track post.title) {
+          <article class="blog-card">
+            <img [src]="post.image" [alt]="post.title" class="blog-card__img">
+
+            <div class="blog-card__body">
+              <div class="blog-card__top">
+                <h3 class="blog-card__title">{{ post.title }}</h3>
+                <p class="blog-card__desc">{{ post.description }}</p>
+              </div>
+
+              <div class="blog-card__footer">
+                <span class="blog-card__date">{{ post.date }}</span>
+                <a href="#" class="blog-card__link">читать статью</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <button type="button" class="btn btn--primary blog__btn">Другие материалы</button>
+    </div>
+  </section>
+
+  

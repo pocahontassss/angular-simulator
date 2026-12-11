@@ -18,7 +18,7 @@ export class MessageService {
     return this.messages;
   }
 
-  public addMessage(text: string, title: MessageType = MessageType.Info): void {
+  private addMessage(text: string, title: MessageType = MessageType.Info): void {
     const id = this.nextId++;
     const newMessage: Message = { id, title, text };
 
@@ -33,5 +33,22 @@ export class MessageService {
 
   public closeMessage(id: number): void {
     this.messages = this.messages.filter((msg) => msg.id !== id);
+  }
+
+
+  public showWarn(text: string): void {
+    this.addMessage(text, MessageType.Warn);
+  }
+
+  public showError(text: string): void {
+    this.addMessage(text, MessageType.Error);
+  }
+
+  public showSuccess(text: string): void {
+    this.addMessage(text, MessageType.Success);
+  }
+
+  public showInfo(text: string): void {
+    this.addMessage(text, MessageType.Info);
   }
 }
