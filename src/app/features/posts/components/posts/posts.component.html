@@ -1,0 +1,45 @@
+<div class="posts">
+  <a pButton class="posts-create" id="posts-create" routerLink="/posts/create">Create post</a>
+  <p-table
+    [value]="isLoading ? skeletonRows : posts"
+    [paginator]="true"
+    [rows]="10"
+    [totalRecords]="totalRecords"
+    [lazy]="true"
+    (onLazyLoad)="onLazyLoad($event)"
+    [rowsPerPageOptions]="rowsPerPageOptions"
+    [contextMenu]="cm"
+    [(contextMenuSelection)]="selectedPost"
+  >
+    <ng-template #header>
+      <tr>
+        <th>Title</th>
+        <th>Tags</th>
+        <th>Views</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-post>
+      @if (isLoading) {
+        <tr>
+          <td><p-skeleton></p-skeleton></td>
+          <td><p-skeleton></p-skeleton></td>
+          <td><p-skeleton></p-skeleton></td>
+        </tr>
+      } @else {
+        <tr (dblclick)="openPost(post.id)" [pContextMenuRow]="post">
+          <td>{{ post.title }}</td>
+          <td>{{ post.tags }}</td>
+          <td>{{ post.views }}</td>
+        </tr>
+      }
+    </ng-template>
+  </p-table>
+  <p-contextmenu #cm [model]="menuItems"> </p-contextmenu>
+  <app-post-edit-dialog
+    [isVisible]="isEditDialogVisible"
+    (closed)="closeEditDialog()"
+    (saved)="updatePost($event)"
+    [post]="editingPost"
+  >
+  </app-post-edit-dialog>
+</div>
