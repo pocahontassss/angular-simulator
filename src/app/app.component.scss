@@ -140,14 +140,14 @@ color-scheme: dark;
   background-size: 14.51px 7.64px;
 }
 
-.findProgrameButton, .programeButton, .costProgramsButton {
-  width: 213px;
-  height: 52px;
+.findProgrameButton, .programeButton, .costProgramsButton, .ratingDestination, .anotherMaterials {
+  padding: 16px 36px;
   background-color:rgba(26, 62, 62, 1);
   border: none;
   border-radius: 4px;
   font-size: 16px;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .aboutOurHike_conatainer {
@@ -406,4 +406,267 @@ color-scheme: dark;
 .liveInput input::placeholder {
   color: #fdfdfd;
   font-weight: 700;
+}
+
+/* ---------- Общее для новых секций ---------- */
+.sectionCaption {
+  margin: 80px 0 8px;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin: 0 0 40px;
+  text-align: center;
+}
+
+/* Популярные направления */
+.popular {
+  padding: 80px 0 23px;
+}
+
+.popular_container,
+.blog_container {
+  width: 1180px;
+  margin-inline: auto;
+}
+
+.destinations {
+  display: flex;
+  justify-content: space-between;
+}
+
+.destCard {
+  position: relative;
+  width: 380px;
+  height: 500px;
+  border-radius: 32px;
+  overflow: hidden;
+  color: #fdfdfd;
+}
+
+.destCard_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.destCard_rating {
+  position: absolute;
+  top: 50px;
+  right: 0px;
+  padding: 4px 8px 4px 8px;
+  border-radius: 4px 0 0 4px;
+  background-color: rgba(253, 253, 253, 0.4);
+  color: rgba(26, 62, 62, 1);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.destCard_star {
+  width: 16px;
+  height: 15px;
+  position: relative;
+  top: 2px;
+}
+.destCard_info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.destCard_info h3 {
+  margin: 0 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: rgba(253, 253, 253, 1);
+}
+
+.destCard_info p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(253, 253, 253, 1);
+  margin-left: 9px;
+}
+
+.destCard_price {
+  width: 86px;
+  height: 40px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 20px;
+  margin-right: 10px;
+  
+}
+
+/* Блог о путешествиях */
+.blog {
+  padding: 27px 0 0;
+  background-color: rgba(243, 245, 244, 1);
+  width: 100%;
+  height: 1036px;
+  margin-bottom: 23px;
+}
+
+.blogCaption {
+  margin-top: 180px;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(2, 580px);
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.blogCard {
+  display: flex;
+  gap: 24px;
+  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background-color: rgba(253, 253, 253, 1);
+
+}
+
+.blogCard_image {
+  width: 230px;
+  height: 280px;
+  border-radius: 6px;
+}
+
+.blogCard_content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.blogCard_title {
+  margin: 8px 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.blogCard:hover .blogCard_title {
+  text-decoration: underline;
+}
+
+.blogCard_text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  overflow: hidden;
+}
+
+.blogCard_footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.blogCard_footer a {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ratingDestination, .anotherMaterials {
+  display: block;
+  margin-inline: auto;
+}
+
+/* cообщения в правом верхнем углу */
+.notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* само сообщение */
+.notification_item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 350px;
+  height: 70px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid #fdfdfd;
+  border-radius: 10px;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: rgba(255, 255, 255, 1);
+  animation: notificationIn 0.3s ease;
+}
+
+.notification_icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+.notification_content {
+  flex: 1;
+}
+
+.notification_title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.notification_text {
+  margin: 0;
+  font-size: 14px;
+}
+
+.notification_close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.notification_close img {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes notificationIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }

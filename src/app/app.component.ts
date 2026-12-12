@@ -1,11 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import "./training";
 import { Colors } from "../enums/Color";
 import "./collection";
 import { FormsModule } from '@angular/forms';
+import { NgTemplateOutlet, TitleCasePipe } from '@angular/common';
+import { MessageType } from '../enums/MessageType';
+import { MessageService } from './message.service';
+import { LocalStorageService } from './local-storage.service';
+
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, NgTemplateOutlet, TitleCasePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -15,10 +20,6 @@ export class AppComponent {
   return color === Colors.RED || color === Colors.GREEN || color === Colors.BLUE
   }
   
-  saveLastVisit(): void {
-    const currentDate = new Date();
-    localStorage.setItem('saveLastVisit', currentDate.toISOString());
-  }
     constructor() {
       this.saveLastVisit();
       this.saveVisitPage();
@@ -29,12 +30,6 @@ export class AppComponent {
       this.isLoading = false;
       }, 2000);
     }
-  
-  saveVisitPage():void {
-    const savedVisit = localStorage.getItem('visit');
-    const numberVisit = Number(savedVisit);
-    localStorage.setItem('visit',String(numberVisit + 1))
-  }
 
   offers = [
   {
@@ -54,6 +49,58 @@ export class AppComponent {
   },
   ];
   
+  popularDestinations = [
+    {
+      title: 'Озеро возле гор',
+      subtitle: 'романтическое приключение',
+      price: 480,
+      rating: '4.9',
+      image: '/images/lake.png'
+    },
+    {
+      title: 'Ночь в горах',
+      subtitle: 'в компании друзей',
+      price: 500,
+      rating: '4.5',
+      image: '/images/night.png'
+    },
+    {
+      title: 'Растяжка в горах',
+      subtitle: 'для тех, кто заботится о себе',
+      price: 230,
+      rating: '5.0',
+      image: '/images/rock.png'
+    },
+  ];
+  
+  posts = [
+  {
+    title: 'Красивая Италия, какая она в реальности?',
+    text: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+    date: '01/04/2023',
+    image: '/images/italy.png',
+  },
+  {
+    title: 'Долой сомнения! Весь мир открыт для вас!',
+    text: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации ... независимые способы реализации соответствующих условий активизации...',
+    date: '01/04/2023',
+    image: '/images/plane.png',
+  },
+  {
+    title: 'Как подготовиться к путешествию в одиночку?',
+    text: 'Для современного мира базовый вектор развития предполагает.',
+    date: '01/04/2023',
+    image: '/images/street.png',
+  },
+  {
+    title: 'Индия ... летим?',
+    text: 'Для современного мира базовый.',
+    date: '01/04/2023',
+    image: '/images/india.png',
+  },
+];
+
+
   selectedLocation = '';
   selectedDate = '';
   selectedParticipants = '';
@@ -81,5 +128,20 @@ export class AppComponent {
 
   isLoading = true;
 
+  protected readonly messageService = inject(MessageService);
+  protected readonly MessageType = MessageType;
+
+  protected showMessage(type: MessageType): void {
+    this.messageService.addMessage('Message Content', type);
   }
 
+  private readonly storage = inject(LocalStorageService);
+  saveLastVisit(): void {
+    this.storage.setItem<string>('saveLastVisit', new Date().toISOString());
+  }
+
+  saveVisitPage(): void {
+    const numberVisit = this.storage.getItem<number>('visit') ?? 0;
+    this.storage.setItem<number>('visit', numberVisit + 1);
+  }
+  }
