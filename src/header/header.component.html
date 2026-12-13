@@ -40,6 +40,11 @@
       </div>
     }
   </div>
+  <div class="logout-button">
+    @if (currentUser$ | async) {
+      <button type="button" id="header-logout-button" (click)="onLogout()">Выйти</button>
+    }
+  </div>
 
   <div class="super-header">
     <div class="container">

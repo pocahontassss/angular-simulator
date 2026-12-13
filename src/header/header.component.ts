@@ -13,6 +13,8 @@ import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { SelectButtonChangeEvent, SelectButtonModule } from 'primeng/selectbutton';
 import { IThemeOption } from '../app/interfaces/IThemeOption';
 import { Theme } from '../enums/Theme';
+import { AuthService } from '../app/features/auth/services/auth.service';
+import { IAuthUser } from '../app/features/auth/interfaces/IAuthUser';
 
 @Component({
   selector: 'app-header',
@@ -32,6 +34,9 @@ import { Theme } from '../enums/Theme';
 export class HeaderComponent {
 
   themeService: ThemeService = inject(ThemeService);
+  private authService: AuthService = inject(AuthService);
+
+  currentUser$: Observable<IAuthUser | null> = this.authService.currentUser$;
 
   themeOptions: IThemeOption[] = [
     {
@@ -88,6 +93,10 @@ export class HeaderComponent {
 
   onChangeTheme(event: SelectButtonChangeEvent): void {
     this.themeService.setTheme(event.value);
+  }
+
+  onLogout(): void {
+    this.authService.logout();
   }
 
 }
