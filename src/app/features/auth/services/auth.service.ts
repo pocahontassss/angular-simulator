@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, catchError, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, Observable, of, switchMap, tap } from 'rxjs';
 import { IAuthUser } from '../interfaces/IAuthUser';
 import { ILoginPayload } from '../interfaces/ILoginPayload';
 import { IAuth } from '../interfaces/IAuth';
 import { Router } from '@angular/router';
 import { ITokens } from '../interfaces/ITokens';
+import { UserRole } from '../user-role.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -22,15 +23,16 @@ export class AuthService {
 
   currentUser$: Observable<IAuthUser | null> = this.currentUserSubject.asObservable();
 
-  login(payload: ILoginPayload): Observable<IAuth> {
-    return this.http.post<IAuth>(`${this.authApiUrl}/login`, payload)
-      .pipe(
-        tap((response: IAuth): void => {
-          localStorage.setItem(this.accessTokenKey, response.accessToken);
-          localStorage.setItem(this.refreshTokenKey, response.refreshToken);
-          this.currentUserSubject.next(response);
-        }),
-      );
+  login(payload: ILoginPayload): Observable<IAuthUser> {
+    return this.http.post<IAuth>(`${this.authApiUrl}/login`, payload).pipe(
+      tap((response: IAuth): void => {
+        localStorage.setItem(this.accessTokenKey, response.accessToken);
+        localStorage.setItem(this.refreshTokenKey, response.refreshToken);
+      }),
+      switchMap((): Observable<IAuthUser> => {
+        return this.loadCurrentUser();
+      }),
+    );
   }
 
   logout(): void {
@@ -49,7 +51,8 @@ export class AuthService {
   }
 
   refresh(): Observable<ITokens> {
-    return this.http.post<ITokens>(`${this.authApiUrl}/refresh`, {refreshToken: this.getRefreshToken()})
+    return this.http
+      .post<ITokens>(`${this.authApiUrl}/refresh`, { refreshToken: this.getRefreshToken() })
       .pipe(
         tap((tokens: ITokens): void => {
           localStorage.setItem(this.accessTokenKey, tokens.accessToken);
@@ -62,13 +65,16 @@ export class AuthService {
     return this.currentUserSubject.value !== null;
   }
 
+  isAdmin(): boolean {
+    return this.currentUserSubject.value?.role === UserRole.ADMIN;
+  }
+
   loadCurrentUser(): Observable<IAuthUser> {
-    return this.http.get<IAuthUser>(`${this.authApiUrl}/me`)
-      .pipe(
-        tap((user: IAuthUser): void => {
-          this.currentUserSubject.next(user);
-        }),
-      );
+    return this.http.get<IAuthUser>(`${this.authApiUrl}/me`).pipe(
+      tap((user: IAuthUser): void => {
+        this.currentUserSubject.next(user);
+      }),
+    );
   }
 
   restoreSession(): Observable<IAuthUser | null> {
@@ -76,12 +82,11 @@ export class AuthService {
     if (accessToken === null) {
       return of(null);
     }
-    return this.loadCurrentUser()
-      .pipe(
-        catchError((): Observable<null> => {
-          return of(null);
-        }),
-      );
+    return this.loadCurrentUser().pipe(
+      catchError((): Observable<null> => {
+        return of(null);
+      }),
+    );
   }
 
 }

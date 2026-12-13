@@ -1,3 +1,5 @@
+import { UserRole } from "../user-role.enum";
+
 export interface IAuthUser {
   id: number;
   username: string;
@@ -5,4 +7,5 @@ export interface IAuthUser {
   firstName: string;
   lastName: string;
   image: string;
+  role: UserRole;
 }
