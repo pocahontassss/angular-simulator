@@ -1,0 +1,9 @@
+<p-dialog header="Edit post" [visible]="isVisible" [modal]="true" (onHide)="closeDialog()">
+  <form class="edit-form" [formGroup]="editForm" (ngSubmit)="savePost()">
+    <label for="post-title">Title</label>
+    <input pInputText id="post-title" formControlName="title" />
+    <label for="post-body">Text</label>
+    <textarea pTextarea id="post-body" formControlName="body"></textarea>
+    <button pButton id="post-save" type="submit">Save</button>
+  </form>
+</p-dialog>

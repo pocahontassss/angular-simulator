@@ -1,0 +1,7 @@
+<div class="login-page">
+  <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <input pInputText id="login-username-input" formControlName="username" type="text" />
+    <input pInputText id="login-password-input" formControlName="password" type="password" />
+    <button id="login-submit-button" type="submit" [disabled]="loginForm.invalid">Войти</button>
+  </form>
+</div>
