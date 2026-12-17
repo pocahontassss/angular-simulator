@@ -8,7 +8,7 @@
     <form class="search-widget" id="tour-search-form">
       <div class="input-group">
         <div class="frame" id="frame-location">
-          <label>Локация для тура</label>
+          <label for="location-select">Локация для тура</label>
           <span class="arrow">▾</span>
           <select
             class="hidden-select"
@@ -23,7 +23,14 @@
         <p class="description">выберите из списка</p>
       </div>
       <div class="input-group">
-        <div class="frame frame-clickable" id="trip-date-frame" (click)="openDatePicker(tripDate)">
+        <div
+          class="frame frame-clickable"
+          id="trip-date-frame"
+          (click)="openDatePicker(tripDate)"
+          (keydown.enter)="openDatePicker(tripDate)"
+          tabindex="0"
+          role="button"
+        >
           <label for="trip-date">Дата похода</label>
           <span class="calendar-icon">
             <fa-icon [icon]="calendarIcon" />
@@ -42,7 +49,7 @@
       </div>
       <div class="input-group">
         <div class="frame" id="frame-participants">
-          <label>Участники</label>
+          <label for="participants-select">Участники</label>
           <span class="arrow">▾</span>
           <select
             class="hidden-select"
@@ -73,7 +80,7 @@
       <div class="hike-overview">
         <img class="mountains_pik_icon" src="./images/mountains_pik.png" alt="pik" />
         <img class="house_icon" src="./images/house.png" alt="house" />
-        <fa-icon [icon]="playIcon" class="play-icon"/>
+        <fa-icon [icon]="playIcon" class="play-icon" />
       </div>
       <div class="historical-info">
         <span class="about-hike">о нашем походе</span>
