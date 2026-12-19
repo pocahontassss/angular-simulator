@@ -1,12 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormGroup,
+  FormControl,
+  Validators,
+} from '@angular/forms';
 import { PostCreatePayload } from '../../interfaces/postPayloads';
 import { Router } from '@angular/router';
 import { PostService } from '../../services/post.service';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
-
 
 @Component({
   selector: 'app-post-create',

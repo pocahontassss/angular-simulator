@@ -18,7 +18,13 @@ import { LoaderService } from './services/loader.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FooterComponent, HeaderComponent, MessageComponent, LoaderComponent],
+  imports: [
+    RouterOutlet,
+    FooterComponent,
+    HeaderComponent,
+    MessageComponent,
+    LoaderComponent,
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -31,7 +37,8 @@ export class AppComponent {
 
   constructor() {
     this.storageService.setItem('lastVisit', new Date());
-    const visitCount: number = this.storageService.getItem<number>('visitCount');
+    const visitCount: number =
+      this.storageService.getItem<number>('visitCount');
     const count: number = Number(visitCount) || 0;
     this.storageService.setItem('visitCount', count + 1);
     this.router.events.subscribe((event: RouterEvent) => {

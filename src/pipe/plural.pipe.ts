@@ -13,7 +13,12 @@ export class PluralPipe implements PipeTransform {
   private fewMinDigit: number = 2;
   private fewMaxDigit: number = 4;
 
-  transform(value: number | string, one: string, few: string, many: string): string {
+  transform(
+    value: number | string,
+    one: string,
+    few: string,
+    many: string,
+  ): string {
     const count: number = Number(value);
     if (Number.isNaN(count)) {
       return many;

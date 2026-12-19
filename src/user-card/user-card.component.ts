@@ -6,11 +6,15 @@ import { BoldOnHoverDirective } from '../directives/bold-on-hover.directive';
 import { GradientBorderDirective } from '../directives/gradient-border.directive';
 @Component({
   selector: 'app-user-card',
-  imports: [UpperCasePipe, PhonePipe, BoldOnHoverDirective, GradientBorderDirective],
+  imports: [
+    UpperCasePipe,
+    PhonePipe,
+    BoldOnHoverDirective,
+    GradientBorderDirective,
+  ],
   templateUrl: './user-card.component.html',
   styleUrl: './user-card.component.scss',
 })
-
 export class UserCardComponent {
 
   @Input({ required: true }) user!: IUser;

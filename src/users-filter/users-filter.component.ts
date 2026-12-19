@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Output, DestroyRef, inject } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Output,
+  DestroyRef,
+  inject,
+} from '@angular/core';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -9,7 +15,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   templateUrl: './users-filter.component.html',
   styleUrl: './users-filter.component.scss',
 })
-
 export class UsersFilterComponent {
 
   private destroyRef: DestroyRef = inject(DestroyRef);
@@ -19,14 +24,15 @@ export class UsersFilterComponent {
   searchControl: FormControl = new FormControl('');
 
   constructor() {
-    this.searchControl.valueChanges.pipe(
-      debounceTime(200),
-      distinctUntilChanged(),
-      takeUntilDestroyed(this.destroyRef)
-    )
+    this.searchControl.valueChanges
+      .pipe(
+        debounceTime(200),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe((value: string) => {
         this.searchChange.emit(value);
-    });
+      });
   }
 
 }

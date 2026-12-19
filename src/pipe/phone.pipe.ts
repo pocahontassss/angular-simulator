@@ -18,21 +18,48 @@ export class PhonePipe implements PipeTransform {
   transform(value: string, mode: PhoneMode): string {
     const digits: string = value.replace(/\D/g, '');
     const countryCode: string = digits.slice(0, this.countryCodeEnd);
-    const operatorCode: string = digits.slice(this.countryCodeEnd, this.operatorCodeEnd);
-    const firstGroup: string = digits.slice(this.operatorCodeEnd, this.firstGroupEnd);
-    const secondGroup: string = digits.slice(this.firstGroupEnd, this.secondGroupEnd);
+    const operatorCode: string = digits.slice(
+      this.countryCodeEnd,
+      this.operatorCodeEnd,
+    );
+    const firstGroup: string = digits.slice(
+      this.operatorCodeEnd,
+      this.firstGroupEnd,
+    );
+    const secondGroup: string = digits.slice(
+      this.firstGroupEnd,
+      this.secondGroupEnd,
+    );
     const thirdGroup: string = digits.slice(this.secondGroupEnd);
     const maskedFirstGroup: string = this.maskSymbol.repeat(firstGroup.length);
-    const maskedSecondGroup: string = this.maskSymbol.repeat(secondGroup.length);
+    const maskedSecondGroup: string = this.maskSymbol.repeat(
+      secondGroup.length,
+    );
     switch (mode) {
       case 'compact':
         return this.plusSign + digits;
       case 'international':
-        return this.plusSign + [countryCode, operatorCode, firstGroup, secondGroup, thirdGroup].join(this.space);
+        return (
+          this.plusSign +
+          [countryCode, operatorCode, firstGroup, secondGroup, thirdGroup].join(
+            this.space,
+          )
+        );
       case 'national':
-        return [operatorCode, firstGroup, secondGroup, thirdGroup].join(this.space);
+        return [operatorCode, firstGroup, secondGroup, thirdGroup].join(
+          this.space,
+        );
       case 'masked':
-        return this.plusSign + [countryCode, operatorCode, maskedFirstGroup, maskedSecondGroup, thirdGroup].join(this.space);
+        return (
+          this.plusSign +
+          [
+            countryCode,
+            operatorCode,
+            maskedFirstGroup,
+            maskedSecondGroup,
+            thirdGroup,
+          ].join(this.space)
+        );
     }
   }
 

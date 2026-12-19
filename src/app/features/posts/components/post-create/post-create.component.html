@@ -5,6 +5,13 @@
     <input pInputText id="create-title" formControlName="title" />
     <label for="create-body">Text</label>
     <textarea pTextarea id="create-body" formControlName="body"></textarea>
-    <button pButton id="create-submit" type="submit" [disabled]="createForm.invalid">Create</button>
+    <button
+      pButton
+      id="create-submit"
+      type="submit"
+      [disabled]="createForm.invalid"
+    >
+      Create
+    </button>
   </form>
 </div>

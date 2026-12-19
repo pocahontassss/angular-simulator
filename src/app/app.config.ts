@@ -16,7 +16,6 @@ import { authInterceptor } from './features/auth/interceptor/auth.interceptor';
 import { AuthService } from './features/auth/services/auth.service';
 
 export const appConfig: ApplicationConfig = {
-
   providers: [
     providePrimeNG({
       theme: {
@@ -27,11 +26,12 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideZoneChangeDetection(),
-    provideHttpClient(withInterceptors([authInterceptor, loginInterceptor, errorInterceptor])),
+    provideHttpClient(
+      withInterceptors([authInterceptor, loginInterceptor, errorInterceptor]),
+    ),
     provideAppInitializer(() => {
       const authService: AuthService = inject(AuthService);
       return authService.restoreSession();
     }),
   ],
-
 };

@@ -2,7 +2,9 @@
   @if (showClock) {
     <span class="current_time">{{ currentTime }}</span>
   } @else {
-    <button id="increment-count-btn" (click)="clickCount = clickCount + 1">+</button>
+    <button id="increment-count-btn" (click)="clickCount = clickCount + 1">
+      +
+    </button>
     <span class="click_count">{{ clickCount }}</span>
     <button
       id="decrement-count-btn"
@@ -42,7 +44,9 @@
   </div>
   <div class="logout-button">
     @if (currentUser$ | async) {
-      <button type="button" id="header-logout-button" (click)="onLogout()">Выйти</button>
+      <button type="button" id="header-logout-button" (click)="onLogout()">
+        Выйти
+      </button>
     }
   </div>
 
@@ -65,7 +69,9 @@
           }
         </nav>
       </div>
-      <button class="consultation-button" id="consultation-btn">Консультация</button>
+      <button class="consultation-button" id="consultation-btn">
+        Консультация
+      </button>
     </div>
   </div>
 </header>
