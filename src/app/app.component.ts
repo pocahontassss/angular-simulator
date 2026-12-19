@@ -1,3 +1,4 @@
+import { sum } from './training';
 import { Component } from '@angular/core';
 
 @Component({
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-
+  result = sum(5, 10);
 }
