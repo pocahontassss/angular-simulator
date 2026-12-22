@@ -6,13 +6,17 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('../home-page/home-page.component').then((m) => m.HomePageComponent),
+      import('../home-page/home-page.component').then(
+        (m) => m.HomePageComponent,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'users',
     loadComponent: () =>
-      import('../users-page/users-page.component').then((m) => m.UsersPageComponent),
+      import('../users-page/users-page.component').then(
+        (m) => m.UsersPageComponent,
+      ),
     canActivate: [authGuard, adminGuard],
   },
   {
@@ -24,11 +28,15 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./features/auth/components/login/login.component').then((m) => m.LoginComponent),
+      import('./features/auth/components/login/login.component').then(
+        (m) => m.LoginComponent,
+      ),
   },
   {
     path: '**',
     loadComponent: () =>
-      import('../not-found-page/not-found-page.component').then((m) => m.NotFoundPageComponent),
+      import('../not-found-page/not-found-page.component').then(
+        (m) => m.NotFoundPageComponent,
+      ),
   },
 ];

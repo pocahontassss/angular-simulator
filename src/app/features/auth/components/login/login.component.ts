@@ -1,5 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
@@ -19,11 +24,19 @@ export class LoginComponent {
   private router: Router = inject(Router);
   private messageService: MessageService = inject(MessageService);
 
-  loginForm: FormGroup<{ username: FormControl<string>; password: FormControl<string> }> =
-    new FormGroup({
-      username: new FormControl<string>('', { nonNullable: true, validators: Validators.required }),
-      password: new FormControl<string>('', { nonNullable: true, validators: Validators.required }),
-    });
+  loginForm = new FormGroup<{
+    username: FormControl<string>;
+    password: FormControl<string>;
+  }>({
+    username: new FormControl<string>('', {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
+    password: new FormControl<string>('', {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
+  });
 
   onSubmit(): void {
     const payload: ILoginPayload = this.loginForm.getRawValue();

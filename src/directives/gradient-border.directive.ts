@@ -1,4 +1,10 @@
-import { Directive, HostBinding, HostListener, Input, OnDestroy } from '@angular/core';
+import {
+  Directive,
+  HostBinding,
+  HostListener,
+  Input,
+  OnDestroy,
+} from '@angular/core';
 import { IGradientConfiguration } from '../app/interfaces/IGradientConfiguration';
 
 @Directive({
@@ -14,6 +20,7 @@ export class GradientBorderDirective implements OnDestroy {
 
   @HostBinding('class.gradient-border-active')
   isActive: boolean = false;
+
   timerId: ReturnType<typeof setTimeout> | null = null;
 
   @HostBinding('style.--gradient-thickness')

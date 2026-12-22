@@ -1,6 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, catchError, Observable, of, switchMap, tap } from 'rxjs';
+import {
+  BehaviorSubject,
+  catchError,
+  Observable,
+  of,
+  switchMap,
+  tap,
+} from 'rxjs';
 import { IAuthUser } from '../interfaces/IAuthUser';
 import { ILoginPayload } from '../interfaces/ILoginPayload';
 import { IAuth } from '../interfaces/IAuth';
@@ -21,10 +28,11 @@ export class AuthService {
   private currentUserSubject: BehaviorSubject<IAuthUser | null> =
     new BehaviorSubject<IAuthUser | null>(null);
 
-  currentUser$: Observable<IAuthUser | null> = this.currentUserSubject.asObservable();
+  currentUser$: Observable<IAuthUser | null> =
+    this.currentUserSubject.asObservable();
 
   login(payload: ILoginPayload): Observable<IAuthUser> {
-    return this.http.post<IAuth>(`${this.authApiUrl}/login`, payload).pipe(
+    return this.http.post<IAuth>(`${ this.authApiUrl }/login`, payload).pipe(
       tap((response: IAuth): void => {
         localStorage.setItem(this.accessTokenKey, response.accessToken);
         localStorage.setItem(this.refreshTokenKey, response.refreshToken);
@@ -52,7 +60,9 @@ export class AuthService {
 
   refresh(): Observable<ITokens> {
     return this.http
-      .post<ITokens>(`${this.authApiUrl}/refresh`, { refreshToken: this.getRefreshToken() })
+      .post<ITokens>(`${ this.authApiUrl }/refresh`, {
+        refreshToken: this.getRefreshToken(),
+      })
       .pipe(
         tap((tokens: ITokens): void => {
           localStorage.setItem(this.accessTokenKey, tokens.accessToken);
@@ -70,7 +80,7 @@ export class AuthService {
   }
 
   loadCurrentUser(): Observable<IAuthUser> {
-    return this.http.get<IAuthUser>(`${this.authApiUrl}/me`).pipe(
+    return this.http.get<IAuthUser>(`${ this.authApiUrl }/me`).pipe(
       tap((user: IAuthUser): void => {
         this.currentUserSubject.next(user);
       }),

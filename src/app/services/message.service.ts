@@ -6,10 +6,12 @@ import { BehaviorSubject, Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-
 export class MessageService {
 
-  private messagesSubject: BehaviorSubject<IMessage[]> = new BehaviorSubject<IMessage[]>([]);
+  private messagesSubject: BehaviorSubject<IMessage[]> = new BehaviorSubject<
+    IMessage[]
+  >([]);
+
   messages$: Observable<IMessage[]> = this.messagesSubject.asObservable();
 
   showSuccess(text: string): void {
@@ -29,7 +31,9 @@ export class MessageService {
   }
 
   closeMessage(id: number): void {
-    this.messagesSubject.next(this.messagesSubject.value.filter((msg: IMessage) => msg.id !== id));
+    this.messagesSubject.next(
+      this.messagesSubject.value.filter((msg: IMessage) => msg.id !== id),
+    );
   }
 
   private addMessage(text: string, type: MessageType): void {

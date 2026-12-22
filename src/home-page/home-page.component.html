@@ -8,7 +8,7 @@
     <form class="search-widget" id="tour-search-form">
       <div class="input-group">
         <div class="frame" id="frame-location">
-          <label>Локация для тура</label>
+          <label for="location-select">Локация для тура</label>
           <span class="arrow">▾</span>
           <select
             class="hidden-select"
@@ -23,7 +23,14 @@
         <p class="description">выберите из списка</p>
       </div>
       <div class="input-group">
-        <div class="frame frame-clickable" id="trip-date-frame" (click)="openDatePicker(tripDate)">
+        <div
+          class="frame frame-clickable"
+          id="trip-date-frame"
+          (click)="openDatePicker(tripDate)"
+          (keydown.enter)="openDatePicker(tripDate)"
+          tabindex="0"
+          role="button"
+        >
           <label for="trip-date">Дата похода</label>
           <span class="calendar-icon">
             <fa-icon [icon]="calendarIcon" />
@@ -42,7 +49,7 @@
       </div>
       <div class="input-group">
         <div class="frame" id="frame-participants">
-          <label>Участники</label>
+          <label for="participants-select">Участники</label>
           <span class="arrow">▾</span>
           <select
             class="hidden-select"
@@ -56,7 +63,12 @@
         </div>
         <p class="description">выберите из списка</p>
       </div>
-      <button type="submit" class="btn-search" id="search-btn" [disabled]="isFormInvalid()">
+      <button
+        type="submit"
+        class="btn-search"
+        id="search-btn"
+        [disabled]="isFormInvalid()"
+      >
         Найти программу
       </button>
     </form>
@@ -71,9 +83,13 @@
   <div class="content">
     <div class="container-info">
       <div class="hike-overview">
-        <img class="mountains_pik_icon" src="./images/mountains_pik.png" alt="pik" />
+        <img
+          class="mountains_pik_icon"
+          src="./images/mountains_pik.png"
+          alt="pik"
+        />
         <img class="house_icon" src="./images/house.png" alt="house" />
-        <fa-icon [icon]="playIcon" class="play-icon"/>
+        <fa-icon [icon]="playIcon" class="play-icon" />
       </div>
       <div class="historical-info">
         <span class="about-hike">о нашем походе</span>
@@ -89,7 +105,9 @@
           "consectetur" и занялся его поисками в классической латинской <br />
           литературе.
         </div>
-        <button class="program-btn" id="tour-program-btn">Программа тура</button>
+        <button class="program-btn" id="tour-program-btn">
+          Программа тура
+        </button>
       </div>
     </div>
   </div>
@@ -118,7 +136,9 @@
             </div>
           }
         </div>
-        <button class="programs-btn" id="pricing-btn">Стоимость программы</button>
+        <button class="programs-btn" id="pricing-btn">
+          Стоимость программы
+        </button>
       </div>
     </div>
     <div class="offer-images">
@@ -145,7 +165,11 @@
     </div>
     <div class="price_card">
       @for (src of priceCard; track $index) {
-        <img class="price_card_images" [src]="'./images/' + src + '.png'" alt="Карточка цен" />
+        <img
+          class="price_card_images"
+          [src]="'./images/' + src + '.png'"
+          alt="Карточка цен"
+        />
       }
     </div>
   </div>
@@ -162,7 +186,11 @@
       @for (blog of blogs; track blog.id) {
         <div class="blog_photo_container">
           <div class="blog_photo_images">
-            <img class="blog_icon" [src]="'./images/' + blog.icon + '.png'" alt="Путешествия" />
+            <img
+              class="blog_icon"
+              [src]="'./images/' + blog.icon + '.png'"
+              alt="Путешествия"
+            />
           </div>
           <div class="blog_card">
             <div class="blog_card_title">
@@ -171,7 +199,12 @@
             </div>
             <div class="blog_photo_date">
               <span class="blog_date">{{ blog.date }}</span>
-              <a class="blog_link" [attr.id]="'blog-link-' + blog.id" href="#">{{ blog.button }}</a>
+              <a
+                class="blog_link"
+                [attr.id]="'blog-link-' + blog.id"
+                href="#"
+                >{{ blog.button }}</a
+              >
             </div>
           </div>
         </div>
@@ -181,7 +214,9 @@
 </section>
 
 <section class="pinterest">
-  <button class="other_materials_btn" id="other-materials">Другие материалы</button>
+  <button class="other_materials_btn" id="other-materials">
+    Другие материалы
+  </button>
   <div class="pinterest_title_container">
     <p class="pinterest_subtitl">фото-отчет</p>
     <h2 class="pinterest_title">Делимся впечатлениями</h2>
@@ -199,16 +234,32 @@
   <button class="pinterest_btn" id="pinterest-btn">Наш pinterest</button>
 </section>
 <div class="message_service_btn">
-  <button (click)="messageService.showSuccess('Success')" class="success_btn" id="show-success-btn">
+  <button
+    (click)="messageService.showSuccess('Success')"
+    class="success_btn"
+    id="show-success-btn"
+  >
     Success
   </button>
-  <button (click)="messageService.showError('Error')" class="error_btn" id="show-error-btn">
+  <button
+    (click)="messageService.showError('Error')"
+    class="error_btn"
+    id="show-error-btn"
+  >
     Error
   </button>
-  <button (click)="messageService.showWarn('Warn')" class="warning_btn" id="show-warning-btn">
+  <button
+    (click)="messageService.showWarn('Warn')"
+    class="warning_btn"
+    id="show-warning-btn"
+  >
     Warning
   </button>
-  <button (click)="messageService.showInfo('Info')" class="info_btn" id="show-info-btn">
+  <button
+    (click)="messageService.showInfo('Info')"
+    class="info_btn"
+    id="show-info-btn"
+  >
     Info
   </button>
 </div>

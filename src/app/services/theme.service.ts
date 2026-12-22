@@ -8,7 +8,7 @@ import Lara from '@primeuix/themes/lara';
 import Nora from '@primeuix/themes/nora';
 import Aura from '@primeuix/themes/aura';
 
-export interface ThemeState {
+export interface IThemeState {
   theme: Theme;
   colorMode: ColorMode;
 }
@@ -16,14 +16,13 @@ export interface ThemeState {
 @Injectable({
   providedIn: 'root',
 })
-
 export class ThemeService {
 
   private themeStateStorageKey: string = 'theme-state';
 
-  private defaultThemeState: ThemeState = {
+  private defaultThemeState: IThemeState = {
     theme: Theme.AURA,
-    colorMode: ColorMode.LIGHT
+    colorMode: ColorMode.LIGHT,
   };
 
   private themePresets: Record<Theme, typeof Aura> = {
@@ -35,15 +34,18 @@ export class ThemeService {
   private primeng: PrimeNG = inject(PrimeNG);
   private document: Document = inject(DOCUMENT);
   private themeStorage: StorageService = inject(StorageService);
-  private themeStateSubject: BehaviorSubject<ThemeState> = new BehaviorSubject<ThemeState>(
-    this.getStoredThemeState(),
-  );
-  themeState$: Observable<ThemeState> = this.themeStateSubject.asObservable();
+  private themeStateSubject: BehaviorSubject<IThemeState> =
+    new BehaviorSubject<IThemeState>(this.getStoredThemeState());
+
+  themeState$: Observable<IThemeState> = this.themeStateSubject.asObservable();
 
   constructor() {
-    this.themeState$.subscribe((state: ThemeState) => {
+    this.themeState$.subscribe((state: IThemeState) => {
       this.document.documentElement.setAttribute('data-theme', state.theme);
-      this.document.documentElement.setAttribute('data-color-mode', state.colorMode);
+      this.document.documentElement.setAttribute(
+        'data-color-mode',
+        state.colorMode,
+      );
       this.primeng.theme.set({
         preset: this.themePresets[state.theme],
         options: { darkModeSelector: '[data-color-mode="dark"]' },
@@ -51,16 +53,19 @@ export class ThemeService {
     });
   }
 
-  private getStoredThemeState(): ThemeState {
+  private getStoredThemeState(): IThemeState {
     try {
-      const storedState: ThemeState | null = this.themeStorage.getItem<ThemeState | null>(
-        this.themeStateStorageKey,
-      );
+      const storedState: IThemeState | null =
+        this.themeStorage.getItem<IThemeState | null>(this.themeStateStorageKey);
       if (!storedState) {
         return this.defaultThemeState;
       }
-      const isThemeValid: boolean = Object.values(Theme).includes(storedState.theme);
-      const isColorModeValid: boolean = Object.values(ColorMode).includes(storedState.colorMode);
+      const isThemeValid: boolean = Object.values(Theme).includes(
+        storedState.theme,
+      );
+      const isColorModeValid: boolean = Object.values(ColorMode).includes(
+        storedState.colorMode,
+      );
       if (!isThemeValid || !isColorModeValid) {
         return this.defaultThemeState;
       }
@@ -70,27 +75,29 @@ export class ThemeService {
     }
   }
 
-  private updateThemeState(newState: ThemeState): void {
+  private updateThemeState(newState: IThemeState): void {
     this.themeStateSubject.next(newState);
-    this.themeStorage.setItem<ThemeState>(this.themeStateStorageKey, newState);
+    this.themeStorage.setItem<IThemeState>(this.themeStateStorageKey, newState);
   }
 
   setTheme(theme: Theme): void {
-    const currentState: ThemeState = this.themeStateSubject.getValue();
-    const newState: ThemeState = { ...currentState, theme: theme };
+    const currentState: IThemeState = this.themeStateSubject.getValue();
+    const newState: IThemeState = { ...currentState, theme: theme };
     this.updateThemeState(newState);
   }
 
   setColorMode(colorMode: ColorMode): void {
-    const currentState: ThemeState = this.themeStateSubject.getValue();
-    const newState: ThemeState = { ...currentState, colorMode: colorMode };
+    const currentState: IThemeState = this.themeStateSubject.getValue();
+    const newState: IThemeState = { ...currentState, colorMode: colorMode };
     this.updateThemeState(newState);
   }
 
   toggleColorMode(): void {
-    const currentState: ThemeState = this.themeStateSubject.getValue();
+    const currentState: IThemeState = this.themeStateSubject.getValue();
     const nextColorMode: ColorMode =
-      currentState.colorMode === ColorMode.DARK ? ColorMode.LIGHT : ColorMode.DARK;
+      currentState.colorMode === ColorMode.DARK
+        ? ColorMode.LIGHT
+        : ColorMode.DARK;
     this.setColorMode(nextColorMode);
   }
 

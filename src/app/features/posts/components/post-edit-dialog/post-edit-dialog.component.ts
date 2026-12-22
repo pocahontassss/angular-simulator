@@ -1,4 +1,10 @@
-import { Component, Input, Output, EventEmitter, OnChanges} from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+} from '@angular/core';
 import { DialogModule } from 'primeng/dialog';
 import { IPost } from '../../interfaces/IPost';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
@@ -9,7 +15,13 @@ import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-post-edit-dialog',
-  imports: [DialogModule, ReactiveFormsModule, ButtonModule, TextareaModule, InputTextModule],
+  imports: [
+    DialogModule,
+    ReactiveFormsModule,
+    ButtonModule,
+    TextareaModule,
+    InputTextModule,
+  ],
   templateUrl: './post-edit-dialog.component.html',
   styleUrl: './post-edit-dialog.component.scss',
 })
@@ -18,7 +30,8 @@ export class PostEditDialogComponent implements OnChanges {
   @Input() isVisible: boolean = false;
   @Input() post: IPost | null = null;
   @Output() closed: EventEmitter<void> = new EventEmitter<void>();
-  @Output() saved: EventEmitter<PostUpdatePayload> = new EventEmitter<PostUpdatePayload>();
+  @Output() saved: EventEmitter<PostUpdatePayload> =
+    new EventEmitter<PostUpdatePayload>();
 
   editForm: FormGroup = new FormGroup({
     title: new FormControl(''),
@@ -27,7 +40,10 @@ export class PostEditDialogComponent implements OnChanges {
 
   ngOnChanges(): void {
     if (this.post) {
-      this.editForm.patchValue({ title: this.post.title, body: this.post.body });
+      this.editForm.patchValue({
+        title: this.post.title,
+        body: this.post.body,
+      });
     }
   }
 

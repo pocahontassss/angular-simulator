@@ -3,7 +3,6 @@ import { Directive, HostBinding, HostListener } from '@angular/core';
 @Directive({
   selector: '[appBoldOnHover]',
 })
-
 export class BoldOnHoverDirective {
 
   private boldFontWeight: string = 'bold';

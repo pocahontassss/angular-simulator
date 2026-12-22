@@ -1,5 +1,13 @@
 import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, Observable, of, catchError, finalize, defer, tap } from 'rxjs';
+import {
+  BehaviorSubject,
+  Observable,
+  of,
+  catchError,
+  finalize,
+  defer,
+  tap,
+} from 'rxjs';
 import { IUser } from '../interfaces/IUser';
 import { UserApiService } from './user-api.service';
 import { MessageService } from './message.service';
@@ -17,7 +25,10 @@ export class UserService {
   private loaderService: LoaderService = inject(LoaderService);
   private storageService: StorageService = inject(StorageService);
   private USER_STORAGE_KEY: string = 'users';
-  private usersSubject: BehaviorSubject<IUser[]> = new BehaviorSubject<IUser[]>([]);
+  private usersSubject: BehaviorSubject<IUser[]> = new BehaviorSubject<IUser[]>(
+    [],
+  );
+
   users$: Observable<IUser[]> = this.usersSubject.asObservable();
 
   setUsers(users: IUser[]): void {
@@ -31,9 +42,9 @@ export class UserService {
 
   loadUsers(): Observable<IUser[]> {
     return defer(() => {
-      const savedUsers: IUser[] | null = this.storageService.getItem<IUser[] | null>(
-        this.USER_STORAGE_KEY,
-      );
+      const savedUsers: IUser[] | null = this.storageService.getItem<
+        IUser[] | null
+      >(this.USER_STORAGE_KEY);
       if (savedUsers !== null) {
         return of(savedUsers);
       }

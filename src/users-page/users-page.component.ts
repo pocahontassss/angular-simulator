@@ -10,16 +10,28 @@ import { PluralPipe } from '../pipe/plural.pipe';
 
 @Component({
   selector: 'app-users-page',
-  imports: [AsyncPipe, UserCardComponent, UserCreateComponent, UsersFilterComponent, PluralPipe],
+  imports: [
+    AsyncPipe,
+    UserCardComponent,
+    UserCreateComponent,
+    UsersFilterComponent,
+    PluralPipe,
+  ],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss',
 })
 export class UsersPageComponent {
 
   private userService: UserService = inject(UserService);
-  private searchSubject: BehaviorSubject<string> = new BehaviorSubject<string>('');
+  private searchSubject: BehaviorSubject<string> = new BehaviorSubject<string>(
+    '',
+  );
+
   users$: Observable<IUser[]> = this.userService.users$;
-  filteredUsers$: Observable<IUser[]> = combineLatest([this.users$, this.searchSubject]).pipe(
+  filteredUsers$: Observable<IUser[]> = combineLatest([
+    this.users$,
+    this.searchSubject,
+  ]).pipe(
     map(([users, search]: [IUser[], string]) => {
       const processedSearchText: string = search.toLowerCase().trim();
       return users.filter((user: IUser) => {

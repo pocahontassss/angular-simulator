@@ -1,5 +1,7 @@
 <div class="posts">
-  <a pButton class="posts-create" id="posts-create" routerLink="/posts/create">Create post</a>
+  <a pButton class="posts-create" id="posts-create" routerLink="/posts/create"
+    >Create post</a
+  >
   <p-table
     [value]="isLoading ? skeletonRows : posts"
     [paginator]="true"

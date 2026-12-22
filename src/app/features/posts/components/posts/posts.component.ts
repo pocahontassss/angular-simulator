@@ -94,12 +94,14 @@ export class PostsComponent {
 
   updatePost(payload: PostUpdatePayload): void {
     if (this.editingPost) {
-      this.postService.updatePost(this.editingPost.id, payload).subscribe((updatedPost: IPost) => {
-        this.posts = this.posts.map((post: IPost) =>
-          post.id === updatedPost.id ? updatedPost : post,
-        );
-        this.closeEditDialog();
-      });
+      this.postService
+        .updatePost(this.editingPost.id, payload)
+        .subscribe((updatedPost: IPost) => {
+          this.posts = this.posts.map((post: IPost) =>
+            post.id === updatedPost.id ? updatedPost : post,
+          );
+          this.closeEditDialog();
+        });
     }
   }
 
