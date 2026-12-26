@@ -1,7 +1,7 @@
 //1) Создать функцию, которая принимает 2 числа и возвращает их сумму.
 
-function sum (a:number, b:number): void{
-  console.log(a+b)
+function sum (a:number, b:number): number{
+  return a+b
 }
 sum(10, 12)
 
@@ -9,8 +9,8 @@ sum(10, 12)
 
 //2) Создать переменную uploadStatus, которая может быть только: "loading", "success", "error".
 
-type uploadStatus = "loading" | "success" | "error"
-let example: uploadStatus = "loading"
+type UploadStatus = "loading" | "success" | "error"
+let  uploadStatus: UploadStatus = "loading"
 
 
 //3) Создать переменную textFormat, которая может быть только: 'uppercase', 'lowercase', 'capitalize'
@@ -49,17 +49,25 @@ let addParametr: User2 = {
 //6) Создать функцию, которая принимает строку и вариант, 
 // как именно форматировать строку (задание №5) и на основе этого возвращает форматированную строку.
 
-function func (a: string, b: typeof textFormat  ){
-  return `Эта ${a} формата ${b}`
+function  format (a: string, b: typeof textFormat  ){
+  if(b === 'lowercase'){
+    return a.toLowerCase()
+  }else if(b === 'uppercase'){
+    return a.toUpperCase()
+  }else{
+    return a[0].toUpperCase() + a.slice(1).toLowerCase()
+  }
 }
-console.log(func("строка", "lowercase" ))
+console.log( format('строка', 'lowercase'));  // строка
+console.log( format('строка', 'uppercase'));  // СТРОКА
+console.log( format('строка', 'capitalize')); // Строка
 
 //7) Создать функцию, которая принимает строку и символ, возвращает строку без переданного символа. (есть специальные методы для этого, гуглим)
 
-function removeO (str: string, itme: string): string {
-  return str.replaceAll(itme, "")
+function removeSymbol (str: string, item: string): string {
+  return str.replaceAll(item, "")
 }
-console.log(removeO("Хочу покушать", 'о'))
+console.log(removeSymbol("Хочу покушать", 'о'))
 
 
 //8) Создать массив объектов на основе интерфейса с задания №6. Отфильтровать его по одному из параметров
