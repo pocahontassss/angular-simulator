@@ -4,10 +4,13 @@
   color: #333;
 }
 .header {
+  width: 100%;
+  height: 156px;
+  box-sizing: border-box;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  padding: 20px 50px;
+  padding: 12px 0px;
   background: rgba(24, 18, 30, 0.5);
   color: white;
 }
@@ -118,9 +121,16 @@ input {
 .header-button {
   width: 158px;
   height: 44px;
+  flex: 0 0 158px;
+  box-sizing: border-box;
   background-color: #fdfdfd;
   color: #1a3e3e;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  white-space: nowrap;
 }
+
 .search-field {
   width: 270px;
   display: flex;
@@ -189,4 +199,1028 @@ input {
   text-align: left;
   align-self: flex-start;
   width: 270px;
+}
+.advantages {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 50px 20px;
+  background: #f7f5f0;
+}
+
+.advantage-card {
+  width: 300px;
+  padding: 24px;
+  border: 1px solid #d4a373;
+  border-radius: 10px;
+  background: #ffffff;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.advantage-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  background-color: #fdf3e8;
+}
+.header-info {
+  width: 375px;
+  height: 44px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  color: white;
+}
+
+.current-date {
+  width: 270px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.click-counter {
+  width: 375px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.click-counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.click-counter button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #ddd;
+  border-top: 5px solid #d4a373;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.header-content {
+  width: 1180px;
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.header-info {
+  width: 1180px;
+  height: 44px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.current-date {
+  width: 270px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.click-counter {
+  width: 375px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle-button {
+  width: 157px;
+  height: 44px;
+}
+.about {
+  width: 1180px;
+  height: 526px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background: #ffffff;
+}
+
+.about-images {
+  width: 480px;
+  height: 526px;
+  flex: 0 0 480px;
+}
+
+.about-content {
+  width: 580px;
+  height: 398px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: left;
+}
+
+.about-content h2 {
+  width: 182px;
+  height: 20px;
+  margin: 0;
+  color: #f2be22;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.about-content h3 {
+  width: 580px;
+  height: 76px;
+  margin: 0;
+  color: #000000;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.about-content p {
+  width: 580px;
+  height: 62px;
+  margin: 0;
+  color: #000000;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.about-button {
+  width: 200px;
+  height: 52px;
+  background: #1a3e3e;
+  color: #ffffff;
+}
+.find-button:disabled {
+  background-color: #999999;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.live-input {
+  padding: 30px;
+  text-align: center;
+  background: #ffffff;
+  color: #333333;
+}
+
+.live-input p {
+  color: #333333;
+  font-size: 18px;
+  min-height: 25px;
+}
+.newsletter {
+  width: 1180px;
+  height: 196px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #000000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.newsletter-info h2 {
+  color: #d4a373;
+}
+
+.newsletter-info p,
+.newsletter-form p {
+  color: #000000;
+}
+.footer {
+  width: 100%;
+  height: 300px;
+  margin-top: -98px;
+  background: #1a3e3e;
+  position: relative;
+  z-index: 1;
+}
+
+.newsletter {
+  position: relative;
+  z-index: 2;
+  transform: none;
+  margin: 0 auto;
+}
+* {
+  box-sizing: border-box;
+}
+
+.card {
+  background-color: #fff;
+}
+.newsletter {
+  width: 1180px;
+  height: 196px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  color: black;
+  position: relative;
+  z-index: 2;
+}
+
+.newsletter-info h2 {
+  color: #d4a373;
+}
+
+.newsletter-form {
+  width: 600px;
+}
+
+.newsletter-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.newsletter-controls input {
+  width: 270px;
+  height: 52px;
+}
+
+.newsletter-controls button {
+  height: 52px;
+  background: #1a3e3e;
+}
+
+.newsletter-form p {
+  font-size: 12px;
+  color: #333;
+}
+
+.footer {
+  height: 587px;
+  margin-top: -98px;
+  background: #1a3e3e;
+}
+.photo-collage {
+  width: 100%;
+  padding: 80px 0;
+}
+
+.photo-collage-images {
+  position: relative;
+  width: 600px;
+  height: 500px;
+  margin: 0 auto;
+}
+
+.photo-one {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.photo-two {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 350px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  z-index: 2;
+}
+/* Две картинки второго блока */
+.about-images {
+  position: relative;
+}
+
+.about-images .about-img-1,
+.about-images .about-img-2 {
+  position: absolute;
+  width: 320px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.about-images .about-img-1 {
+  top: 0;
+  left: 0;
+}
+
+.about-images .about-img-2 {
+  bottom: 0;
+  right: 0;
+}
+
+.about-content,
+.about-content p {
+  height: auto;
+}
+.about {
+  margin: 40px auto;
+}
+.advantages {
+  width: 1180px;
+  min-height: 526px;
+  margin: 100px auto;
+  align-items: center;
+  gap: 60px;
+  text-align: left;
+}
+.advantages-text {
+  width: 580px;
+}
+.advantages-text .advantage-card {
+  width: auto;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.advantages-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 480px;
+}
+.advantages-photos img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.3s;
+}
+.advantages-photos img:hover {
+  transform: scale(1.05);
+}
+/* Третий блок: размеры из Figma */
+.advantages {
+  width: 100%;
+  min-height: 771px;
+  margin: 0;
+  padding: 120px max(20px, calc((100% - 1180px) / 2));
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #f4f6f5;
+}
+
+.advantages-photos {
+  width: 510px;
+  height: 510px;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.advantages-photos img {
+  width: 247px;
+  height: 247px;
+}
+/* Третий блок: левая часть */
+.advantages-text {
+  width: 580px;
+  min-height: 591px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: left;
+}
+
+.advantages-text h2,
+.advantages-text h3,
+.advantages-text p {
+  margin: 0;
+}
+
+.advantages-text .advantage-card {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.advantages-text .advantage-card:hover {
+  border-color: #1a3e3e;
+}
+.advantages {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.advantages-text h2 {
+  font-size: 32px;
+  color: #1a3e3e;
+}
+/* Третий блок: левая часть */
+.advantages-text {
+  width: 580px;
+  min-height: 591px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: left;
+}
+.advantages-text .advantages-intro {
+  width: 580px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: #000000;
+}
+/* Третий блок: один пункт */
+.advantages-text .advantage-card {
+  width: 580px;
+  min-height: 66px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.advantages-text .advantage-card h3 {
+  font-size: 16px;
+}
+
+.advantages-text .advantage-card p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.advantages-text .advantage-card {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.advantage-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+/* Третий блок: кнопка */
+.advantages-button {
+  width: 236px;
+  height: 52px;
+  align-self: flex-start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 4px;
+  background: #1a3e3e;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: transform 0.3s;
+}
+
+.advantages-button:hover {
+  transform: scale(1.05);
+} /* Фон третьего блока по макету */
+.advantages {
+  background: #f3f5f4;
+}
+/* Серый фон на всю ширину */
+.advantages {
+  width: 100%;
+  margin: 0;
+  padding: 120px max(20px, calc((100% - 1180px) / 2));
+  box-sizing: border-box;
+  background: #f3f5f4;
+}
+.popular {
+  padding: 80px 20px;
+  text-align: center;
+}
+.popular-label {
+  color: #f2be22;
+  font-size: 24px;
+}
+.popular-cards {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 40px 0;
+}
+.popular-card {
+  position: relative;
+  width: 377px;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: transform 0.3s;
+}
+.popular-card:hover {
+  transform: scale(1.04);
+}
+.popular-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.popular-card h3 {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  margin: 0;
+  color: #ffffff;
+}
+.popular-button {
+  background: #1a3e3e;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.012em;
+}
+.advantages-text .advantages-label {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 24px;
+  line-height: 20px;
+  color: #f2be22;
+}
+/* Жёлтая надпись */
+.advantages-text .advantages-label {
+  display: block;
+  color: #f2be22;
+  font-size: 24px;
+  line-height: 20px;
+}
+/* Четвёртый блок: заголовок */
+.popular-label {
+  display: block;
+  line-height: 20px;
+}
+
+.popular h2 {
+  width: 580px;
+  margin: 8px auto 0;
+  line-height: 38px;
+}
+/* Четвёртый блок: шрифт заголовка */
+.popular h2 {
+  width: 580px;
+  margin: 8px auto 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-align: center;
+  color: #000000;
+}
+/* Четвёртый блок: жёлтая надпись */
+.popular-label {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+/* Пятый блок */
+.reviews {
+  padding: 80px 20px;
+  text-align: center;
+  background: #f3f5f4;
+}
+
+.reviews-label {
+  display: block;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 24px;
+  line-height: 20px;
+  color: #f2be22;
+}
+
+.reviews h2 {
+  margin: 8px 0 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 120%;
+}
+/* Пятый блок: белая рамка */
+.reviews-box {
+  width: 1180px;
+  height: 648px;
+  margin: 40px auto 0;
+  border-radius: 10px;
+  background: #fdfdfd;
+}
+/* Пятый блок: 4 карточки */
+.reviews-box {
+  display: grid;
+  grid-template-columns: repeat(2, 580px);
+  gap: 24px 20px;
+  background: transparent;
+}
+
+.review-card {
+  width: 580px;
+  height: 312px;
+  display: flex;
+  gap: 24px;
+  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #fdfdfd;
+  text-align: left;
+  transition: transform 0.3s;
+}
+
+.review-card:hover {
+  transform: scale(1.03);
+}
+/* Пятый блок: фото и текст в карточке */
+.review-card img {
+  width: 230px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.review-text {
+  width: 294px;
+  height: 280px;
+  padding: 16px 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.review-text h3,
+.review-text p {
+  margin: 0;
+}
+.review-text h3 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+}
+.review-text p {
+  width: 294px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+/* Пятый блок: нижняя строка карточки */
+.review-bottom {
+  width: 294px;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+.review-card img {
+  border-radius: 6px;
+}
+.review-card:hover h3 {
+  text-decoration: underline;
+}
+/* Пятый блок: дата и ссылка */
+.review-date {
+  color: #f2be22;
+}
+
+.review-link {
+  color: #000000;
+  text-decoration: none;
+}
+
+.review-link:hover {
+  text-decoration: underline;
+}
+/* Пятый блок: кнопка */
+.reviews-button {
+  width: 220px;
+  height: 52px;
+  margin-top: 50px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border-radius: 4px;
+  background: #1a3e3e;
+  white-space: nowrap;
+}
+/* Шестой блок: заголовок */
+.report {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.report-label {
+  display: block;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 24px;
+  line-height: 20px;
+  color: #f2be22;
+}
+
+.report h2 {
+  margin: 8px 0 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 120%;
+}
+/* Шестой блок: область фото */
+.report-photos {
+  width: 1180px;
+  height: 520px;
+  margin: 40px auto 0;
+}
+/* Шестой блок: 6 фото */
+.report-photos {
+  display: grid;
+  grid-template-columns: repeat(4, 280px);
+  grid-template-rows: repeat(2, 250px);
+  gap: 20px;
+  background: #ffffff;
+}
+
+.report-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: opacity 0.3s;
+}
+
+.report-photos img:nth-child(1),
+.report-photos img:nth-child(5) {
+  grid-column: span 2;
+}
+
+.report-photos img:hover {
+  opacity: 0.8;
+}
+/* Анимации по блокам */
+.menu a:hover {
+  text-decoration: underline;
+}
+.find-button:not(:disabled):hover {
+  filter: invert(1);
+}
+
+.about-images img {
+  transition: box-shadow 0.3s;
+}
+.about-images img:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.advantages-photos img {
+  transition: filter 0.3s;
+}
+.advantages-photos img:hover {
+  transform: none;
+  filter: brightness(1.2);
+}
+
+.review-card {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.review-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.report-photos img {
+  transition: filter 0.3s;
+}
+.report-photos img:hover {
+  transform: none;
+  filter: grayscale(100%);
+}
+/* Шестой блок: кнопка */
+.report-button {
+  width: 178px;
+  height: 52px;
+  margin-top: 50px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border-radius: 4px;
+  background: #1a3e3e;
+  white-space: nowrap;
+}
+/* Седьмой блок: левая часть */
+.newsletter-info {
+  width: 380px;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.newsletter-info h2,
+.newsletter-info p {
+  margin: 0;
+}
+/* Седьмой блок: жёлтая надпись */
+.newsletter-label {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 20px;
+  color: #f2be22;
+}
+/* Седьмой блок: крупный текст */
+.newsletter-info p {
+  width: 380px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 120%;
+  letter-spacing: 0;
+  color: #000000;
+}
+/* Седьмой блок: правая часть */
+.newsletter-form {
+  width: 536px;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.newsletter-form p {
+  margin: 0;
+}
+/* Седьмой блок: кнопка */
+.newsletter-controls button {
+  width: 240px;
+  height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: #1a3e3e;
+  white-space: nowrap;
+}
+
+.newsletter-controls input {
+  height: 44px;
+}
+
+.newsletter-controls button:disabled {
+  background: #999999;
+  cursor: not-allowed;
+}
+/* Седьмой блок: мелкий текст */
+.newsletter-form p {
+  width: 536px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+/* Подвал: колонки */
+.footer {
+  display: grid;
+  grid-template-columns: 480px 280px 280px;
+  justify-content: center;
+  align-content: start;
+  column-gap: 20px;
+  padding-top: 178px;
+  color: #f3f5f4;
+}
+
+.footer h3 {
+  width: 280px;
+  height: 24px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+  opacity: 1;
+  margin: 0 0 16px;
+}
+
+.footer-col-1 p {
+  margin: 0;
+  padding-right: 24px;
+  line-height: 20px;
+}
+/* Подвал: контакты */
+.footer-col a {
+  display: block;
+  margin-bottom: 8px;
+  color: #f3f5f4;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+.footer-contacts {
+  margin-top: 40px;
+}
+/* Подвал: средняя колонка */
+.footer-col:nth-child(2) h3 {
+  line-height: 24px;
+  margin: 0 0 16px;
+}
+
+.footer-col:nth-child(2) a {
+  font-size: 14px;
+  line-height: 18px;
+  margin: 0 0 8px;
+}
+// Подвал: правая колонка
+.footer-col:nth-child(3) h3 {
+  .travel-info {
+    width: 280px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .travel-item {
+    width: 280px;
+    min-height: 18px;
+    display: block;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    text-align: left;
+  }
+}
+/* Белая панель: половина выше подвала */
+.footer {
+  margin-top: 98px;
+  padding-top: 0;
+}
+
+.footer .newsletter {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: -98px 0 80px;
 }
