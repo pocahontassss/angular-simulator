@@ -1,4 +1,48 @@
 <section class="users">
-  <p class="fs-32 green-text bold">Пользователи</p>
-  <p class="fs-24 bold">здесь пусто...</p>
+  <h2>Список Пользователей</h2>
+  <div class="users__content">
+    @for (user of users$ | async; track user.id) {
+      <div class="users__card">
+        <h3>{{ user.name }}</h3>
+        <p>@{{ user.username }}</p>
+        <div class="users__info">
+          <h4>КОНТАКТЫ</h4>
+          <dl>
+            <dt>Эл. почта:</dt>
+            <dd class="color-text-orn">{{ user.email }}</dd>
+            <dt>Телефон:</dt>
+            <dd>{{ user.phone }}</dd>
+            <dt>Веб-сайт:</dt>
+            <dd class="color-text-orn">{{ user.website }}</dd>
+          </dl>
+
+          <h4>АДРЕС ПРОЖИВАНИЯ</h4>
+          <dl>
+            <dt>Город:</dt>
+            <dd>{{ user.address.city }}</dd>
+            <dt>Улица:</dt>
+            <dd>{{ user.address.street }}</dd>
+            <dt>Офис:</dt>
+            <dd>{{ user.address.suite }}</dd>
+            <dt>Индекс:</dt>
+            <dd>{{ user.address.zipcode }}</dd>
+            <dt>Координаты:</dt>
+            <dd class="coordination">
+              <span>{{ user.address.geo.lat }}</span> <span>{{ user.address.geo.lng }}</span>
+            </dd>
+          </dl>
+
+          <h4>МЕСТО РАБОТЫ</h4>
+          <dl>
+            <dt>Компания:</dt>
+            <dd>{{ user.company.name }}</dd>
+            <dt>Миссия:</dt>
+            <dd class="text-family">"{{ user.company.catchPhrase }}"</dd>
+            <dt>Специализация:</dt>
+            <dd>{{ user.company.bs }}</dd>
+          </dl>
+        </div>
+      </div>
+    }
+  </div>
 </section>

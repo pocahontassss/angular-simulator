@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { IMessage } from '../../interfaces/message.interface';
 import { MessageType } from '../../enums/message.enum';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -12,12 +13,14 @@ export class MessageService {
   getMessages(): any {
     throw new Error('Method not implemented.');
   }
-  private messages: IMessage[] = [];
+  //private messages: IMessage[] = [];
+  private messageSubject = new BehaviorSubject<IMessage[]>([]);
+  readonly messages$ = this.messageSubject.asObservable();
   private id: number = 1;
 
-  public get messageArray(): readonly IMessage[] {
-    return this.messages
-  }
+ // public get messageArray(): readonly IMessage[] {
+   // return this.messages$
+  //}
   
 
   private addMessage(text: string, type: MessageType): void {
@@ -27,7 +30,11 @@ export class MessageService {
         id: this. id++
       };
 
-      this.messages.unshift(messsage);
+      //this.messages.unshift(messsage);
+      
+      const messages = this.messageSubject.getValue() // "info", "success", 'fail
+      
+    this.messageSubject.next([messsage, ...messages]);
 
       setTimeout(() => {
         this.closeMesage(messsage.id)
@@ -53,6 +60,8 @@ export class MessageService {
   }
 
     public closeMesage(id: number): void {
-    this.messages = this.messages.filter(message => id !== message.id)
+      const messages = this.messageSubject.getValue();
+    const uptadeMessages = messages.filter(message => id !== message.id)
+    this.messageSubject.next(uptadeMessages)
     }
  }

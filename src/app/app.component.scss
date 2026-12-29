@@ -1,22 +1,3 @@
-@use './styles/message.scss';
-
-.loader-screen{
-display: grid;
-place-content: center;
-justify-items: center;
-min-height: 100vh;
-font-size: 32px;
-gap: 12px;
-}
-
-
-.loader-icon {
-    width: 51px;
-    height: 51px;
-    display: block;
-    animation: spin 1.2s linear infinite;
-}
-
 
 .main-btn {
   transition: transform 0.3s ease,

@@ -1,36 +1,5 @@
-<div *ngIf="isLoading" class="loader-screen">
-  Загрузка страницы...
-  <img src="./images/loader.png" alt="Загрузка" class="loader-icon" />
-</div>
-<ng-container *ngIf="!isLoading">
-  <app-header></app-header>
-  <router-outlet></router-outlet>
-  <app-footer></app-footer>
-</ng-container>
-<div class="messages__container">
-  @for (message of messageService.messageArray; track message.id) {
-    <ng-container
-      [ngTemplateOutlet]="messageTemplate"
-      [ngTemplateOutletContext]="{ $implicit: message }"
-    ></ng-container>
-  }
-
-  <ng-template #messageTemplate let-message>
-    <div class="message message--{{ message.type }}">
-      <img src="./images/message-icon.png" alt="" width="40px" height="40px" />
-      <div class="message__item">
-        <div class="fs-16 bold">{{ message.type }}</div>
-        <div class="fs-14 semi-bold mrg-5">{{ message.text }}</div>
-      </div>
-      <img
-        (click)="onClose(message.id)"
-        aria-label="Закрыть сообщение"
-        class="message__close"
-        src="./images/delete-button.png"
-        alt=""
-        width="20"
-        height="20"
-      />
-    </div>
-  </ng-template>
-</div>
+<app-loader> </app-loader>
+<app-header></app-header>
+<router-outlet></router-outlet>
+<app-footer></app-footer>
+<app-message></app-message>

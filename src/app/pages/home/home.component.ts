@@ -69,7 +69,6 @@ constructor(public messagesService: MessageService,
   tours.replaceItem(0, {id: 1, price: 99900});
   console.log('Обновленный тур! -->', tours.getAll())
 
-  this.message = [...this.messagesService.messageArray];
 }
 
 
@@ -193,26 +192,21 @@ blogs: ITravelBlog[] = [
 
   showInfo(): void {
     this.messagesService.showInfo('Программа тура обвновлена');
-    this.message = [...this.messagesService.messageArray];
   }
 
   showSuccess(): void {
     this.messagesService.showSuccess ('Стоимость отправлена на почту');
-    this.message = [...this.messagesService.messageArray];
   }
 
   showWarning(): void {
     this.messagesService.showWarn('Внимание! Проверьте направления');
-    this.message = [...this.messagesService.messageArray];
   }
 
   showError(): void {
     this.messagesService.showError('Ошибка при отправке материалов');
-    this.message = [...this.messagesService.messageArray];
   }
 
   onClose(id: number): void {
     this.messagesService.closeMesage(id);
-    this.message = [...this.messagesService.messageArray];
   }
 }
