@@ -98,7 +98,9 @@
         классической латинской литературе.
       </p>
 
-      <button class="about-button">Программа тура</button>
+      <button class="about-button" (click)="toast.addMessage('Успешно', messageType.Success)">
+        Программа тура
+      </button>
     </div>
   </section>
 
@@ -119,7 +121,12 @@
           </div>
         </div>
       }
-      <button class="advantages-button">Стоимость программ</button>
+      <button
+        class="advantages-button"
+        (click)="toast.addMessage('Полезная информация', messageType.Info)"
+      >
+        Стоимость программ
+      </button>
     </div>
     <div class="advantages-photos">
       <img src="/для 3 блока сайта 2.jpg" alt="Фото слева сверху 2" />
@@ -140,7 +147,12 @@
       }
     </div>
 
-    <button class="popular-button">Рейтинг направлений</button>
+    <button
+      class="popular-button"
+      (click)="toast.addMessage('Произошла ошибка', messageType.Error)"
+    >
+      Рейтинг направлений
+    </button>
   </section>
   <section class="reviews">
     <span class="reviews-label">делимся впечатлениями</span>
@@ -161,7 +173,13 @@
         </div>
       }
     </div>
-    <button class="reviews-button">Другие материалы</button>
+    <button
+      type="button"
+      class="reviews-button"
+      (click)="toast.addMessage('Будьте внимательны', messageType.Warning)"
+    >
+      Другие материалы
+    </button>
   </section>
   <section class="report">
     <span class="report-label">Делимся впечатлениями</span>
@@ -230,3 +248,43 @@
     </div>
   </footer>
 }
+<div class="toast-buttons">
+  <button type="button" (click)="toast.addMessage('Успешно!', messageType.Success)">Успех</button>
+  <button type="button" (click)="toast.addMessage('Полезная информация', messageType.Info)">
+    Информация
+  </button>
+  <button type="button" (click)="toast.addMessage('Будьте внимательны', messageType.Warning)">
+    Предупреждение
+  </button>
+  <button type="button" (click)="toast.addMessage('Произошла ошибка', messageType.Error)">
+    Ошибка
+  </button>
+</div>
+
+<div class="toast-list">
+  @for (message of toast.messages(); track message.id) {
+    <ng-container *ngTemplateOutlet="toastTemplate; context: { message: message }" />
+  }
+</div>
+<ng-template #toastTemplate let-message="message">
+  <div [class]="'toast toast--' + message.type">
+    <div>
+      <strong>{{ message.text }}</strong>
+      @switch (message.type) {
+        @case (messageType.Success) {
+          <p>Действие выполнено</p>
+        }
+        @case (messageType.Info) {
+          <p>Обратите внимание на информацию</p>
+        }
+        @case (messageType.Warning) {
+          <p>Проверьте ваши действия</p>
+        }
+        @case (messageType.Error) {
+          <p>Что-то пошло не так</p>
+        }
+      }
+    </div>
+    <button type="button" class="toast__close" (click)="toast.closeMessage(message.id)">×</button>
+  </div>
+</ng-template>

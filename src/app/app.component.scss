@@ -1224,3 +1224,97 @@ input {
   justify-self: center;
   margin: -98px 0 80px;
 }
+.toast-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+}
+
+.toast-list {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 350px;
+  height: 70px;
+  border: 1px solid #fff;
+  padding: 14px 16px;
+  border-radius: 8px;
+  color: #fff;
+
+  &--success {
+    background: #0f172ad9;
+  }
+  &--info {
+    background: #0f172ad9;
+  }
+  &--warning {
+    background: #0f172ad9;
+  }
+  &--error {
+    background: #0f172ad9;
+  }
+
+  &__close {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+  }
+}
+.toast {
+  animation: toast-in 0.3s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.toast {
+  position: relative;
+  justify-content: flex-start;
+}
+.toast::before {
+  font-size: 28px;
+}
+.toast--success::before {
+  content: '✓';
+}
+.toast--info::before {
+  content: 'ℹ';
+}
+.toast--warning::before {
+  content: '⚠';
+}
+.toast--error::before {
+  content: '⛔';
+}
+.toast p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.toast__close {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+}

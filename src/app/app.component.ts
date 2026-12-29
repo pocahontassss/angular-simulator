@@ -1,6 +1,9 @@
 
 import './training';
-import { Component, OnInit, OnDestroy  } from '@angular/core';
+import { Component, OnInit, OnDestroy , inject  } from '@angular/core';
+import { LocalStorageService } from './services/local-storage.service';
+import { ToastService } from './services/toast.service';
+import { MessageType } from '../enums/MessageType';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Color } from '../enums/Color';
@@ -14,6 +17,9 @@ import { Collection } from '../collection';
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit, OnDestroy {
+   private readonly storage: LocalStorageService = inject(LocalStorageService);
+     public readonly toast: ToastService = inject(ToastService);
+  public readonly messageType = MessageType;
     public readonly companyName: string = 'РУМТИБЕТ';
   public isDisabled: boolean = false;
 
@@ -100,15 +106,15 @@ public constructor() {
   public isPrimaryColor(color: Color): boolean {
     return [Color.Red, Color.Green, Color.Blue].includes(color);
   }
-
-   private saveLastVisit(): void {
-    this.lastVisit = localStorage.getItem('lastVisit') || 'Первое посещение';
-    localStorage.setItem('lastVisit', new Date().toLocaleString());
+  private saveLastVisit(): void {
+    this.lastVisit = this.storage.get<string>('lastVisit') ?? 'Первое посещение';
+    this.storage.set<string>('lastVisit', new Date().toLocaleString());
   }
 
   private saveVisitCount(): void {
-    this.visitCount = Number(localStorage.getItem('visitCount') || 0) + 1;
-    localStorage.setItem('visitCount', String(this.visitCount));
+    this.visitCount = (this.storage.get<number>('visitCount') ?? 0) + 1;
+    this.storage.set<number>('visitCount', this.visitCount);
   }
 }
+
 
