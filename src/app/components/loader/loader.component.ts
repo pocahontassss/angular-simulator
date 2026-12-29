@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subscription } from 'rxjs';
 import { LoaderService } from '../../services/loader.service';
 import { AsyncPipe } from '@angular/common';
 
@@ -12,7 +12,7 @@ import { AsyncPipe } from '@angular/common';
 export class LoaderComponent {
   loaderService = inject(LoaderService)
   loader$ = this.loaderService.loader$;
-  subscription: any;
+  subscription: Subscription;
 
   constructor() {
     this.subscription = this.loader$.subscribe(loading => {

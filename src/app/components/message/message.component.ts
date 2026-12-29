@@ -9,7 +9,6 @@ import { MessageService } from '../../services/message.service';
   styleUrl: './message.component.scss',
 })
 export class MessageComponent {
-  [x: string]: any;
   private readonly messageService = inject(MessageService)
   message$ = this.messageService.messages$
 
