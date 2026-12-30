@@ -3,10 +3,14 @@ import { Component } from '@angular/core';
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
 import { FormsModule } from '@angular/forms';
+import { MessageType } from '../enums/MessageType';
+import { MessageService } from './services/message.service';
+import { NgTemplateOutlet } from '@angular/common';
+import { LocalStorageService } from './services/local-storage.service';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, NgTemplateOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -122,7 +126,11 @@ export class AppComponent {
     { image: '/footer-pinterest.svg', alt: 'Pinterest' },
     { image: '/footer-skype.svg', alt: 'Skype' },
   ];
-  constructor() {
+  protected readonly MessageType = MessageType;
+  constructor(
+    protected readonly messageService: MessageService,
+    private readonly localStorageService: LocalStorageService,
+  ) {
     console.log(this.isPrimaryColor(Color.Red));
     console.log(this.isPrimaryColor(Color.Yellow));
 
@@ -168,12 +176,13 @@ export class AppComponent {
 
   private saveLastVisit(): void {
     const date = new Date().toISOString();
-    localStorage.setItem('lastVisit', date);
+    this.localStorageService.setItem('lastVisit', date);
   }
 
   private saveVisitCount(): void {
-    const count = Number(localStorage.getItem('visitCount'));
-    localStorage.setItem('visitCount', String(count + 1));
+    const count = this.localStorageService.getItem<number>('visitCount') ?? 0;
+
+    this.localStorageService.setItem('visitCount', count + 1);
   }
 
   protected increment(): void {

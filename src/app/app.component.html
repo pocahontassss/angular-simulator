@@ -19,7 +19,9 @@
         <a href="#">Контакты</a>
       </nav>
 
-      <button>Консультация</button>
+      <button (click)="messageService.addMessage('Вы выбрали консультацию', MessageType.Info)">
+        Консультация
+      </button>
       <button (click)="toggleDisplay()">
         {{ showDate ? 'Показать счётчик' : 'Показать дату' }}
       </button>
@@ -97,7 +99,11 @@
             поисками в классической латинской литературе.
           </p>
 
-          <button>Программа тура</button>
+          <button
+            (click)="messageService.addMessage('Вы выбрали программу тура', MessageType.Success)"
+          >
+            Программа тура
+          </button>
         </div>
       </div>
     </section>
@@ -130,7 +136,13 @@
             }
           </div>
 
-          <button>Стоимость программ</button>
+          <button
+            (click)="
+              messageService.addMessage('Уточните стоимость у менеджера', MessageType.Warning)
+            "
+          >
+            Стоимость программ
+          </button>
         </div>
 
         <div class="offer-images">
@@ -195,7 +207,9 @@
             </article>
           }
         </div>
-        <button>Другие материалы</button>
+        <button (click)="messageService.addMessage('Материалы пока недоступны', MessageType.Error)">
+          Другие материалы
+        </button>
       </div>
     </section>
     <section class="gallery">
@@ -316,3 +330,19 @@
     </div>
   </footer>
 }
+
+<ng-template #messageTemplate let-message>
+  <div class="message" [class]="message.type">
+    <span>{{ message.text }}</span>
+
+    <button type="button" (click)="messageService.closeMessage(message.id)">×</button>
+  </div>
+</ng-template>
+<div class="messages-container">
+  @for (message of messageService.getMessages(); track message.id) {
+    <ng-container
+      [ngTemplateOutlet]="messageTemplate"
+      [ngTemplateOutletContext]="{ $implicit: message }"
+    ></ng-container>
+  }
+</div>
