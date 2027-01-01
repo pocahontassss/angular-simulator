@@ -1,0 +1,72 @@
+.travel-blog{
+        background-color: var(--gray-color);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+   &__content {
+        width: 1180px;
+        height: 648px;
+        display: grid;
+        margin: 10px 0px 20px 0px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    &__titles {
+        width: 580px;
+        height: 66px;
+        margin: 80px 0px 20px 0px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+    }
+    &__item {
+        display: flex;
+        align-items: center;
+        width: 580px;
+        height: 312px;
+        border-radius: 10px;
+        margin: 5px;
+        background-color: #FDFDFD;
+    }
+
+    &__title {
+        cursor: pointer;
+
+        &:hover {
+            color: var(--green-text-color);
+            text-decoration: underline;
+        }
+    }
+    
+
+    &__info {
+        width: 294px;
+        height: 280px;
+        gap: 20px;
+        margin: 28px 20px 5px 20px;
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    &__img {
+        margin: 16px 10px 16px 16px;
+        object-fit: cover; 
+    }
+
+
+
+    &__footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto !important;
+        margin-bottom: 40px;
+        
+        cursor: pointer;
+    }
+
+}

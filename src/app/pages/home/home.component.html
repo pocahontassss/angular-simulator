@@ -1,0 +1,248 @@
+<section class="main-info" id="menu">
+  <div class="banner">
+    <div class="container-ClickTaimer">
+      <button (click)="toggleElementVisibility()">
+        {{ isElementVisible ? 'Показать кликер' : 'Показать таймер' }}
+      </button>
+      <p *ngIf="isElementVisible">{{ currentDate.toLocaleString('ru-RU') }}</p>
+
+      <div *ngIf="!isElementVisible" class="counter">
+        <button (click)="decrementCount()" [disabled]="count === 0">-</button>
+        <span>{{ count }}</span>
+        <button (click)="incrementCount()">+</button>
+      </div>
+    </div>
+
+    <h1 class="main-info-title">Насладись прогулкой в горах с командой единомышленников</h1>
+
+    <div class="conteiner-form">
+      <form class="main-info__form">
+        <div class="main-info__field">
+          <select class="main-info__control" name="city" id="city-select" [(ngModel)]="location">
+            <option value="">Локация для тура</option>
+            <option value="kavkaz">Северный Кавказ</option>
+            <option value="altai">Горный Алтай</option>
+            <option value="hibini">Хибины</option>
+            <option value="ergaki">Ергаки</option>
+          </select>
+          <label for="city-select" class="main-label">выберите из списка</label>
+        </div>
+
+        <div class="main-info__field">
+          <input
+            class="main-info__control"
+            required
+            name="date"
+            id="date-select"
+            data-text="Дата похода"
+            type="date"
+            [(ngModel)]="date"
+          />
+          <label for="date-select" class="main-label">укажите дату</label>
+        </div>
+
+        <div class="main-info__field">
+          <select
+            class="main-info__control"
+            name="people"
+            id="people-select"
+            [(ngModel)]="participants"
+          >
+            <option value="">Участники</option>
+            <option value="4">4 человека</option>
+            <option value="6">6 человек</option>
+            <option value="10">10 человек</option>
+          </select>
+          <label class="main-label" for="people-select">выберите из списка</label>
+        </div>
+
+        <button
+          class="main-btn"
+          [disabled]="!location || !date || !participants"
+          (click)="increment()"
+        >
+          Найти программу
+        </button>
+      </form>
+    </div>
+    <div class="container-task">
+      <input
+        class="mrg-20 white-text main-info__control"
+        type="text"
+        [(ngModel)]="inputValue"
+        placeholder="Живой инпут ------------- >"
+      />
+      <span class="mrg-40 white-text fs-16"> {{ inputValue }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="tour-program__section" id="gid">
+  <div class="tour-program__container">
+    <div class="tour-program__content">
+      <img
+        class="tour-program__img"
+        src="./images/tour-program_img1.jpg"
+        alt="Tour Program"
+        width="350"
+        height="400"
+      />
+      <img
+        class="tour-program__img2"
+        src="./images/tour-program_img2.jpg"
+        alt="Tour Program"
+        width="350"
+        height="400"
+      />
+    </div>
+
+    <div class="tour-program__info">
+      <h3 class="mini-title">о нашем походе</h3>
+      <h2 class="title-section">Исследуйте все горные массивы мира вместе с нами</h2>
+      <p class="semi-bold fs-18 mrg-40">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+        Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
+        поисками в классической латинской литературе.
+      </p>
+      <button class="main-btn" (click)="showInfo()">Программа тура</button>
+    </div>
+  </div>
+</section>
+
+<section class="gray-section" id="program">
+  <div class="best-program__content">
+    <h3 class="mini-title">наше предложение</h3>
+    <h2 class="title-section">Лучшие программы для тебя</h2>
+    <p class="semi-bold fs-18 mrg-40">
+      Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+      тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+    </p>
+
+    @for (service of services; track service.id) {
+      <div class="best-program__info">
+        <img [src]="service.icon" [alt]="service.title" />
+        <div class="detailed-program">
+          <h2 class="fs-18">{{ service.title }}</h2>
+          <p class="fs-14">{{ service.description }}</p>
+        </div>
+      </div>
+    }
+    <button class="main-btn" (click)="showSuccess()">Стоимость программ</button>
+  </div>
+
+  <div class="imgs-content">
+    <img class="main-icon1" src="./images/drink.jpg" alt="" width="250" height="250" />
+    <img class="main-icon2" src="./images/man-mount.jpg" alt="" width="250" height="250" />
+    <img class="main-icon3" src="./images/car-man.jpg" alt="" width="250" height="250" />
+    <img class="main-icon4" src="./images/scenery.jpg" alt="" width="250" height="250" />
+  </div>
+</section>
+<section class="directions" id="price">
+  <div class="directions__titles">
+    <p class="mini-title">по версии отдыхающих</p>
+    <h2 class="title-section">Популярные направления</h2>
+  </div>
+  <div class="directions__list">
+    @for (direction of directions; track direction.id) {
+      <div class="directions__item">
+        <img
+          class="directions__img"
+          [src]="direction.image"
+          [alt]="direction.name"
+          width="380"
+          height="500"
+        />
+
+        <div class="directions__rating"><span>⭐️</span>{{ direction.rating }}</div>
+
+        <div class="directions__info">
+          <p class="directions__name">{{ direction.name }}</p>
+          <p class="directions__description">{{ direction.description }}</p>
+          <span class="directions__price"> {{ direction.price }} $</span>
+        </div>
+      </div>
+    }
+  </div>
+  <button class="main-btn mrg-80" (click)="showWarning()">Рейтинг направлений</button>
+</section>
+
+<section class="travel-blog" id="blog">
+  <div class="travel-blog__titles">
+    <p class="mini-title">делимся впечатлениями</p>
+    <p class="title-section">Блог о путешествиях</p>
+  </div>
+  <div class="travel-blog__content">
+    @for (blog of blogs; track blog.id) {
+      <div class="travel-blog__item">
+        <img
+          class="travel-blog__img"
+          [src]="blog.image"
+          [alt]="blog.title"
+          width="230"
+          height="280"
+        />
+        <div class="travel-blog__info">
+          <p class="travel-blog__title fs-24 bold">{{ blog.title }}</p>
+          <p class="cursor fs-14 semi-bold mrg-20">{{ blog.description }}</p>
+          <div class="travel-blog__footer">
+            <p class="yellow-text fs-14">{{ blog.date }}</p>
+            <p class="fs-14 bold green-text"><a>Читать статью</a></p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  <button class="main-btn mrg-40" (click)="showError()">Другие материалы</button>
+</section>
+<section class="impressions">
+  <div class="impressions__titles">
+    <p class="yellow-text fs-24 semi-bold">фото-отчет</p>
+    <p class="fs-32 bold">Делимся впечатлениями</p>
+  </div>
+  <div class="impressions__galery">
+    <img
+      src="./images/photo-galery/img-1.jpg"
+      alt=""
+      width="580"
+      height="250"
+      class="object border-6 wide"
+    />
+    <img
+      src="./images/photo-galery/img-2.jpg"
+      alt=""
+      width="280"
+      height="250"
+      class="object border-6"
+    />
+    <img
+      src="./images/photo-galery/img-3.jpg"
+      alt=""
+      width="280"
+      height="250"
+      class="object border-6"
+    />
+    <img
+      src="./images/photo-galery/img-4.jpg"
+      alt=""
+      width="280"
+      height="250"
+      class="object border-6"
+    />
+    <img
+      src="./images/photo-galery/img-5.jpg"
+      alt=""
+      width="580"
+      height="250"
+      class="object border-6 wide"
+    />
+    <img
+      src="./images/photo-galery/img-6.jpg"
+      alt=""
+      width="280"
+      height="250"
+      class="object border-6"
+    />
+  </div>
+  <button class="main-btn mrg-80">Наш Pinterest</button>
+</section>

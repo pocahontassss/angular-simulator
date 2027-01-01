@@ -1,0 +1,30 @@
+<header class="header">
+  <div class="container__header">
+    <div class="header__logo">
+      <img src="./images/mountin-icon.png" alt="Logo" />
+      <p class="header__company">{{ companyName }}</p>
+    </div>
+
+    <div class="header__nav">
+      @for (item of routes; track item.title) {
+        <a
+          class="a"
+          [routerLink]="item.path"
+          [fragment]="item.fragment"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{
+            paths: 'exact',
+            fragment: 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+          }"
+        >
+          {{ item.title }}
+        </a>
+      }
+    </div>
+    <div class="header__btns">
+      <button class="header__btn">Консультация</button>
+    </div>
+  </div>
+</header>

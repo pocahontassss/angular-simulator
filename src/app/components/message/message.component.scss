@@ -1,0 +1,61 @@
+.messages {
+  &__container {
+    position: fixed;       
+    top: 120px;          
+    right: 20px;             
+    z-index: 1000;
+    display: flex;
+    flex-direction: column; 
+    gap: 12px;              
+    width: 350px;
+  
+  }
+
+}
+
+.message {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 36px 16px 18px;
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  background-color: rgba(15, 23, 42, 0.678);
+  color: #ffffff;
+
+    &--INFO {
+       background-color: rgba(24, 56, 31, 0.678);   
+    }
+
+    &--SUCCESS {
+        background-color: rgba(3, 21, 70, 0.719);
+    }
+
+    &--WARN {
+        background-color:  #382102bd;
+    }
+
+    &--ERROR {
+        background-color: #5c0606bd;
+    }
+        &__close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+        }
+   
+        animation: slideBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes slideBounce {
+        from {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+}

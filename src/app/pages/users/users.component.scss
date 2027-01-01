@@ -1,0 +1,128 @@
+.users {
+    width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    background-color: rgba(243, 245, 244, 1);
+    padding: 180px 0 0 0;
+
+    &__content{
+        width: 1460px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 30px;
+        margin: 60px 0 150px 0;
+    }
+
+    &__card {
+        width: 440px;
+        height: 630px;
+        background-color: rgba(255, 255, 255, 1);
+        border-radius: 4px;
+        border-top: 4px solid rgba(212, 163, 115, 1);
+        padding: 30px 30px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0px 10px 30px 0px rgba(0, 0, 0, 0.06);
+    }
+     h2 {
+        font-weight: 800;
+        font-size: 48px;
+        line-height: 29.9px;
+        color: var(--green-text-color);
+     }
+     
+
+    h3 {
+        font-weight: 800;
+        font-size: 26px;
+        color: var(--green-text-color);
+    }
+
+    p {
+        font-weight: 700;
+        font-size: 15px;
+        color: rgba(212, 163, 115, 1);
+    }
+
+    &__info {
+        margin: 20px 0 0 0;
+   
+
+    h4 {
+        grid-column: 1/ -1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        line-height: 13.8px;
+        letter-spacing: 1.2px;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--green-text-color);
+        margin: 20px 0 10px 0;
+
+        &::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: rgba(226, 232, 240, 1);
+        }
+    }
+
+    dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        column-gap: 16px;
+        row-gap: 8px;
+        margin: 0;
+    }
+    dt {
+        font-size: 14px;
+        font-weight: 400;
+        color: rgba(102, 124, 124, 1);
+        margin: 5px 0 5px ;
+    }
+
+    dd {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--green-text-color);
+        margin: 0;
+        text-align: right;
+        word-break: break-word;
+        margin: 5px 0 5px ;
+
+
+        &.color-text-orn {
+        color: rgba(212, 163, 115, 1);
+    }
+    &.text-family {
+        font-style: Italic;
+        color: rgba(102, 124, 124, 1);
+    }
+
+    &.coordination {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+
+        span {
+        width: 83px;
+        height: 20px;
+        background-color: rgba(244, 247, 245, 1);
+        border-radius: 3px;
+        border: 1px solid rgba(226, 232, 240, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+    }
+   
+     }
+
+}
+
+}
+

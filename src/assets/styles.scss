@@ -1,0 +1,153 @@
+@use './fonts';
+@use './normalize.scss';
+* {
+    font-family: 'Nunito Sans';
+    margin: 0;
+    padding: 0; 
+    box-sizing: border-box;
+}
+
+
+:root {
+    --primary-color: #18121E;
+    --unverse-color: #FDFDFD;
+    --secondary-color: #F2BE22;
+    --gray-color:#F3F5F4;
+    --background-color: #fdfdfd5e;
+    --green-text-color: #1A3E3E;
+
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+    select {
+        color: var(--unverse-color);
+    }
+
+    select option { 
+        color: var(--primary-color);
+        background-color: var(--unverse-color);
+    }
+
+
+
+.white-text {
+    color: var(--unverse-color);
+}
+.yellow-text {
+    color: var(--secondary-color);
+}
+
+.green-text {
+    color: var(--green-text-color);
+}
+
+.fs-14 {
+    font-size: 14px;
+}
+
+.fs-18 {
+    font-size: 18px;
+}
+
+.fs-20 {
+    font-size: 20px;
+}
+
+.fs-24 {
+    font-size: 24px;
+}
+
+.fs-32 {
+    font-size: 32px;
+}
+
+.fs-40 {
+    font-size: 60px;
+}
+.bold {
+    font-weight: 800;
+}
+
+.semi-bold {
+    font-weight: 400;
+}
+.mrg-40 {
+    margin: 40px 0 40px 0px;
+}
+.mrg-botton {
+    margin-bottom: 40px;
+}
+.mrg-20 {
+    margin: 20px 0px 20px 0px;
+    display: flex;
+    justify-content: left;
+}
+.mrg-80 {
+    margin: 20px 0 80px 0px;
+}
+
+.margin-20 {
+    margin: 0 0  20px 0;
+}
+.mrg-10 {
+    margin: 10px 0;
+}
+
+.mrg-15 {
+    margin: 0 15px 0 0;
+}
+.botton-20 {
+    margin: 20px 0 0 0;
+}
+.object {      
+object-fit: cover; 
+}
+
+.border-6 {
+    border-radius: 6px;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+.cursor {
+    cursor: pointer;
+}
+.main-btn {
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+  background: linear-gradient(45deg, #3a80d2, #1c4aa0);
+}
+ 
+    .main-btn {
+        width: 213px;
+        height: 52px;
+        border-radius: 4px;
+        background-color: #1A3E3E;
+        color: var(--unverse-color);
+        border-radius: #00000000;
+        cursor: pointer;  
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .main-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }

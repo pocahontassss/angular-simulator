@@ -1,0 +1,108 @@
+
+.directions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+
+    &__list {
+        margin-top: 40px;
+        display: flex;
+        gap: 40px; 
+        padding-bottom: 30px;
+    };
+
+    &__item {
+        position: relative;
+        width: 380px;
+        height: 500px;
+        border-radius: 32px;
+        overflow: hidden;
+    }
+
+    &__img {
+        object-fit: cover; 
+        display: flex; 
+        justify-content: space-between;
+        display: block;
+        border-radius: 32px;
+        cursor: pointer;  
+    }
+
+    &__info {
+        width: 380px;
+        height: 90px;
+        top: 410px;
+        border-bottom-right-radius: 32px;
+        border-bottom-left-radius: 32px;
+        background-color: #ffffff51;
+        position: absolute;
+
+    }
+
+    &__titles {
+        width: 580px;
+        height: 66px;
+        padding: 100px 0px 40px 0px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;   
+        text-align: center;
+
+    }
+
+    &__name {
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 120%;
+        color: var(--unverse-color);
+        padding: 20px 10px 5px 30px;
+    }
+
+    &__description {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 18px;
+        line-height: 120%;
+        color: var(--unverse-color);
+        padding: 0px 10px 5px 30px;
+    }
+
+    &__price {
+        background: var(--background-color);
+        color: var(--unverse-color);
+        width: 86px;
+        height: 40px;
+        position: absolute;
+        bottom: 25px;
+        right: 32px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 20px;
+        gap: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        white-space: nowrap;
+        cursor: pointer;  
+    }
+
+    &__rating {
+        position: absolute;
+        top: 50px;
+        left: 315px;
+        font-weight: 700;
+        background: var(--background-color);
+        width: 65px;
+        height: 32px;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        white-space: nowrap;
+        gap: 10px;
+        cursor: pointer;  
+    }
+}

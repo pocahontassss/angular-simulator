@@ -1,0 +1,101 @@
+.main-btn:disabled {
+    opacity: 0.5;
+}
+
+    .main-info {
+        height: 985px;
+        width: 100%;
+        margin: 0 auto;
+
+        .banner {
+            background-image: url("/images/mountins.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            height: 985px;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+
+
+            .main-info-title {
+            max-width: 1080px;
+            height: 150px;
+            color: var(--unverse-color);
+            justify-content: center cover;
+            align-items: center;
+            color: var(--unverse-color);
+            text-transform: uppercase;
+            text-align: left;
+            font-weight: 400;
+            font-size: 50px;
+            line-height: 1.5;
+            letter-spacing: 0.07em;
+            margin: 520px 95px 50px 0;
+            }
+    }
+
+    .main-info__form {
+        width: 1180px;
+        height: 161px;
+        border-radius: 10px;
+        padding: 40px 40px 0 42px;
+        background-color: rgba(255, 255, 255, 0.2);
+        justify-content: space-between;
+        gap: 5px;
+        display: flex;
+        align-items: flex-start;
+        text-align: left;
+        box-sizing: border-box;
+    }
+
+    .main-info__field {
+        width: 250px;
+        height: 82px !important;
+        gap: 8px;
+        justify-content: start;
+    }
+
+    .main-info__control {
+        border-radius: 8px;
+        border-color: #fff ;
+        width: 270px;
+        min-width: 0;
+        height: 52px;
+        padding: 0 16px;
+        box-sizing: border-box;
+        background-color: rgba(255, 255, 255, 0);
+
+
+        &::placeholder {
+            color: var(--unverse-color);
+            opacity: 1;
+        }
+
+        &::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+            margin-left: auto;
+        }
+    }
+}
+        input[type="date"] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            outline: none;
+
+
+            &:invalid {
+                &::-webkit-datetime-edit { display: none;}
+                &::before{ content: attr(data-text); color: var(--unverse-color); text-align: center;
+            margin: 0 0 0 0;
+            text-align: center;}
+            }
+            &:valid{
+                &::-webkit-datetime-edit {display: inline-block; color: var(--unverse-color);}
+                &::before {display: none;}
+            }
+        }
+        

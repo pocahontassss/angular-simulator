@@ -1,0 +1,81 @@
+@use '../../styles/main-info.scss';
+@use '../../styles/best-program.scss';
+@use '../../styles/tour-program.scss';
+@use '../../styles/direction.scss';
+@use '../../styles/travel-blog.scss';
+@use '../../styles/impressions.scss';
+@use '../../components/footer/footer.component.scss';
+
+
+.mini-title {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--secondary-color);
+}
+    .title-section {
+        font-weight: 800;
+        font-size: 32px;
+        line-height: 120%;
+        letter-spacing: 0%;
+        color: var(--primary-color);
+    }
+
+.icons {
+    margin: 0 20px 0 0;
+}
+
+.imgs-content {
+    width: 510px;
+    height: 510px;
+    margin-left: 150px;
+}
+
+.main-icon1 {
+    border-top-right-radius: 50px;
+    border-bottom-left-radius: 50px ;
+    margin: 0px 4px 4px 0px;
+    object-fit: cover; 
+}
+.main-icon2 {
+    border-top-left-radius: 50px;
+    border-bottom-right-radius: 50px ;
+    margin: 0px 0px 3px 4px;
+    object-fit: cover; 
+}
+
+.main-icon3 {
+    border-top-left-radius: 50px;
+    border-bottom-right-radius: 50px ;
+    margin: 3px 4px 0px 0px;
+    object-fit: cover; 
+}
+.main-icon4 {
+    border-top-right-radius: 50px;
+    border-bottom-left-radius: 50px ;
+    margin: 4px 0px 0px 4px;
+    object-fit: cover; 
+}
+    .main-label {
+        padding: 0 0 0 10px;
+        font-weight: 400;
+        size: 14px;
+        line-height: 250%;
+        color: var(--unverse-color);
+    }
+
+
+.container-task {
+    width: 654px;
+    height: 52px;
+    display: flex;
+    border: none;
+    gap: 10px;
+    margin: 0 460px 0 0px;
+}
+
+.container-ClickTaimer {
+    position: absolute;
+    z-index: 1000;
+    top: 40px;
+    right: 60px;
+}
