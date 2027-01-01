@@ -1,1 +1,348 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+@if (isLoading) {
+  <div class="loading-screen">
+    <h2>Загрузка...</h2>
+  </div>
+} @else {
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <img src="logo.svg" alt="Логотип" />
+        <span>{{ companyName }}</span>
+      </div>
+
+      <nav class="navigation">
+        <a href="#">Главная</a>
+        <a href="#">Про гида</a>
+        <a href="#">Программа тура</a>
+        <a href="#">Стоимость</a>
+        <a href="#">Блог</a>
+        <a href="#">Контакты</a>
+      </nav>
+
+      <button (click)="messageService.addMessage('Вы выбрали консультацию', MessageType.Info)">
+        Консультация
+      </button>
+      <button (click)="toggleDisplay()">
+        {{ showDate ? 'Показать счётчик' : 'Показать дату' }}
+      </button>
+      @if (showDate) {
+        <span class="current-date">
+          {{ currentDate.toLocaleString('ru-RU') }}
+        </span>
+      }
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-container">
+        <h1>
+          Насладись прогулкой в горах <br />
+          с командой единомышленников
+        </h1>
+        <form class="tour-form">
+          <div class="form-field">
+            <select [(ngModel)]="location" name="location">
+              <option value="">Локация для тура</option>
+              <option value="Алтай">Алтай</option>
+              <option value="Кавказ">Кавказ</option>
+              <option value="Тибет">Тибет</option>
+            </select>
+            <span>выберите из списка</span>
+          </div>
+
+          <div class="form-field">
+            <input
+              type="text"
+              placeholder="Дата похода"
+              onfocus="this.type = 'date'"
+              [(ngModel)]="tourDate"
+              name="tourDate"
+            />
+            <span>укажите дату</span>
+          </div>
+
+          <div class="form-field">
+            <select [(ngModel)]="participants" name="participants">
+              <option value="">Участники</option>
+              <option value="1">1 участник</option>
+              <option value="2">2 участника</option>
+              <option value="3">3 участника</option>
+              <option value="4">4 участника</option>
+            </select>
+            <span>выберите из списка</span>
+          </div>
+
+          <button type="submit" [disabled]="!location || !tourDate || !participants">
+            Найти программу
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="about-container">
+        <div class="about-images">
+          <img class="about-mountain" src="about-mountain.png" alt="Горы" />
+          <img class="about-house" src="about-house.png" alt="Домик в горах" />
+        </div>
+
+        <div class="about-content">
+          <span class="about-subtitle">о нашем походе</span>
+
+          <h2>Исследуйте все горные массивы мира вместе с нами</h2>
+
+          <p>
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+            Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur", и занялся его
+            поисками в классической латинской литературе.
+          </p>
+
+          <button
+            (click)="messageService.addMessage('Вы выбрали программу тура', MessageType.Success)"
+          >
+            Программа тура
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="offer">
+      <div class="offer-container">
+        <div class="offer-content">
+          <span class="offer-subtitle">наше предложение</span>
+          <h2>Лучшие программы для тебя</h2>
+
+          <p>
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+          </p>
+
+          <div class="offer-benefits">
+            @for (benefit of benefits; track benefit.title) {
+              <div class="offer-item">
+                <div class="offer-icon" [class]="benefit.iconClass">
+                  <img [src]="benefit.icon" [alt]="benefit.title" />
+                </div>
+
+                <div class="offer-item-text">
+                  <h3>{{ benefit.title }}</h3>
+                  <p>
+                    Для современного мира базовый вектор развития предполагает независимые способы
+                    реализации соответствующих условий активизации.
+                  </p>
+                </div>
+              </div>
+            }
+          </div>
+
+          <button
+            (click)="
+              messageService.addMessage('Уточните стоимость у менеджера', MessageType.Warning)
+            "
+          >
+            Стоимость программ
+          </button>
+        </div>
+
+        <div class="offer-images">
+          <img src="/offer-lake.png" alt="Горное озеро" />
+          <img src="/offer-hiker.png" alt="Турист в горах" />
+          <img src="/offer-snow.png" alt="Заснеженные горы" />
+          <img src="/offer-valley.png" alt="Горная долина" />
+        </div>
+      </div>
+    </section>
+    <section class="popular">
+      <div class="popular-container">
+        <span class="popular-subtitle">по версии отдыхающих</span>
+        <h2>Популярные направления</h2>
+
+        <div class="popular-cards">
+          @for (tour of popularTours; track tour.title) {
+            <div class="popular-card">
+              <img [src]="tour.image" [alt]="tour.title" />
+
+              <div class="popular-rating">
+                <img src="/popular-star.svg" alt="" />
+                {{ tour.rating }}
+              </div>
+
+              <div class="popular-info">
+                <div>
+                  <h3>{{ tour.title }}</h3>
+                  <p>{{ tour.description }}</p>
+                </div>
+
+                <span class="popular-price">{{ tour.price }} $</span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <button>Рейтинг направлений</button>
+      </div>
+    </section>
+
+    <section class="blog">
+      <div class="blog-container">
+        <div class="blog-heading">
+          <span class="blog-subtitle">делимся впечатлениями</span>
+          <h2>Блог о путешествиях</h2>
+        </div>
+        <div class="blog-cards">
+          @for (post of blogPosts; track post.id) {
+            <article class="blog-card">
+              <img [src]="post.image" [alt]="post.title" />
+
+              <div class="blog-content">
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.description }}</p>
+
+                <div class="blog-card-footer">
+                  <span>{{ post.date }}</span>
+                  <a href="#">читать статью</a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+        <button (click)="messageService.addMessage('Материалы пока недоступны', MessageType.Error)">
+          Другие материалы
+        </button>
+      </div>
+    </section>
+    <section class="gallery">
+      <div class="gallery-container">
+        <div class="gallery-heading">
+          <span class="gallery-subtitle">фото-отчет</span>
+          <h2>Делимся впечатлениями</h2>
+        </div>
+
+        <div class="gallery-grid">
+          @for (photo of galleryPhotos; track photo.id) {
+            <img [src]="photo.image" [alt]="photo.alt" [class.wide]="photo.wide" />
+          }
+        </div>
+
+        <button>Наш pinterest</button>
+      </div>
+    </section>
+    @if (!showDate) {
+      <section class="counter">
+        <button (click)="decrement()">−</button>
+        <span>{{ counter }}</span>
+        <button (click)="increment()">+</button>
+      </section>
+    }
+    <section class="live-input">
+      <input type="text" [(ngModel)]="liveText" placeholder="Введите текст" />
+      <p>{{ liveText }}</p>
+    </section>
+  </main>
+
+  <footer>
+    <section class="subscription">
+      <div class="subscription-heading">
+        <span>актуально</span>
+        <h2>Получайте полезные рассылки о путешествиях</h2>
+      </div>
+
+      <form class="subscription-form">
+        <div class="subscription-row">
+          <div class="subscription-field">
+            <label for="subscription-email">Введите e-mail адрес</label>
+            <input
+              id="subscription-email"
+              name="subscriptionEmail"
+              type="email"
+              placeholder="name@domain.com"
+            />
+          </div>
+
+          <button type="submit">Подписаться на новости</button>
+        </div>
+
+        <p>
+          подписываясь на новости, вы автоматически соглашаетесь с
+          <a href="#">условиями обработки персональных данных</a> и
+          <a href="#">правилами рекламных рассылок</a>
+        </p>
+      </form>
+    </section>
+    <div class="footer-columns">
+      <div class="footer-company">
+        <h3>Компания «{{ companyName }}»</h3>
+
+        <p>
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.
+        </p>
+
+        <div class="footer-contacts">
+          <a href="mailto:info@domain.com">info@domain.com</a>
+          <a href="tel:+71234567890">+7 (123) 456-78-90</a>
+        </div>
+
+        <div class="footer-socials">
+          @for (social of footerSocials; track social.alt) {
+            <a href="#">
+              <img [src]="social.image" [alt]="social.alt" />
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h3>Наши услуги</h3>
+        <ul>
+          @for (service of footerServices; track service) {
+            <li>
+              <a href="#">
+                <img src="/footer-arrow.svg" alt="" />
+                {{ service }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Важно для путешествий</h3>
+        <ul>
+          @for (item of footerTravelInfo; track item) {
+            <li>
+              <a href="#">
+                <img src="/footer-arrow.svg" alt="" />
+                {{ item }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <span>ИП Константинопольский К.К., 2023</span>
+        <a href="#">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+}
+
+<ng-template #messageTemplate let-message>
+  <div class="message" [class]="message.type">
+    <span>{{ message.text }}</span>
+
+    <button type="button" (click)="messageService.closeMessage(message.id)">×</button>
+  </div>
+</ng-template>
+<div class="messages-container">
+  @for (message of messageService.getMessages(); track message.id) {
+    <ng-container
+      [ngTemplateOutlet]="messageTemplate"
+      [ngTemplateOutletContext]="{ $implicit: message }"
+    ></ng-container>
+  }
+</div>
