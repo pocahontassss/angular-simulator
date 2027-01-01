@@ -19,7 +19,9 @@
         <a href="#">Контакты</a>
       </nav>
 
-      <button>Консультация</button>
+      <button (click)="messageService.addMessage('Вы выбрали консультацию', MessageType.Info)">
+        Консультация
+      </button>
       <button (click)="toggleDisplay()">
         {{ showDate ? 'Показать счётчик' : 'Показать дату' }}
       </button>
@@ -97,7 +99,11 @@
             поисками в классической латинской литературе.
           </p>
 
-          <button>Программа тура</button>
+          <button
+            (click)="messageService.addMessage('Вы выбрали программу тура', MessageType.Success)"
+          >
+            Программа тура
+          </button>
         </div>
       </div>
     </section>
@@ -130,7 +136,13 @@
             }
           </div>
 
-          <button>Стоимость программ</button>
+          <button
+            (click)="
+              messageService.addMessage('Уточните стоимость у менеджера', MessageType.Warning)
+            "
+          >
+            Стоимость программ
+          </button>
         </div>
 
         <div class="offer-images">
@@ -141,7 +153,81 @@
         </div>
       </div>
     </section>
+    <section class="popular">
+      <div class="popular-container">
+        <span class="popular-subtitle">по версии отдыхающих</span>
+        <h2>Популярные направления</h2>
 
+        <div class="popular-cards">
+          @for (tour of popularTours; track tour.title) {
+            <div class="popular-card">
+              <img [src]="tour.image" [alt]="tour.title" />
+
+              <div class="popular-rating">
+                <img src="/popular-star.svg" alt="" />
+                {{ tour.rating }}
+              </div>
+
+              <div class="popular-info">
+                <div>
+                  <h3>{{ tour.title }}</h3>
+                  <p>{{ tour.description }}</p>
+                </div>
+
+                <span class="popular-price">{{ tour.price }} $</span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <button>Рейтинг направлений</button>
+      </div>
+    </section>
+
+    <section class="blog">
+      <div class="blog-container">
+        <div class="blog-heading">
+          <span class="blog-subtitle">делимся впечатлениями</span>
+          <h2>Блог о путешествиях</h2>
+        </div>
+        <div class="blog-cards">
+          @for (post of blogPosts; track post.id) {
+            <article class="blog-card">
+              <img [src]="post.image" [alt]="post.title" />
+
+              <div class="blog-content">
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.description }}</p>
+
+                <div class="blog-card-footer">
+                  <span>{{ post.date }}</span>
+                  <a href="#">читать статью</a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+        <button (click)="messageService.addMessage('Материалы пока недоступны', MessageType.Error)">
+          Другие материалы
+        </button>
+      </div>
+    </section>
+    <section class="gallery">
+      <div class="gallery-container">
+        <div class="gallery-heading">
+          <span class="gallery-subtitle">фото-отчет</span>
+          <h2>Делимся впечатлениями</h2>
+        </div>
+
+        <div class="gallery-grid">
+          @for (photo of galleryPhotos; track photo.id) {
+            <img [src]="photo.image" [alt]="photo.alt" [class.wide]="photo.wide" />
+          }
+        </div>
+
+        <button>Наш pinterest</button>
+      </div>
+    </section>
     @if (!showDate) {
       <section class="counter">
         <button (click)="decrement()">−</button>
@@ -155,5 +241,108 @@
     </section>
   </main>
 
-  <footer></footer>
+  <footer>
+    <section class="subscription">
+      <div class="subscription-heading">
+        <span>актуально</span>
+        <h2>Получайте полезные рассылки о путешествиях</h2>
+      </div>
+
+      <form class="subscription-form">
+        <div class="subscription-row">
+          <div class="subscription-field">
+            <label for="subscription-email">Введите e-mail адрес</label>
+            <input
+              id="subscription-email"
+              name="subscriptionEmail"
+              type="email"
+              placeholder="name@domain.com"
+            />
+          </div>
+
+          <button type="submit">Подписаться на новости</button>
+        </div>
+
+        <p>
+          подписываясь на новости, вы автоматически соглашаетесь с
+          <a href="#">условиями обработки персональных данных</a> и
+          <a href="#">правилами рекламных рассылок</a>
+        </p>
+      </form>
+    </section>
+    <div class="footer-columns">
+      <div class="footer-company">
+        <h3>Компания «{{ companyName }}»</h3>
+
+        <p>
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.
+        </p>
+
+        <div class="footer-contacts">
+          <a href="mailto:info@domain.com">info@domain.com</a>
+          <a href="tel:+71234567890">+7 (123) 456-78-90</a>
+        </div>
+
+        <div class="footer-socials">
+          @for (social of footerSocials; track social.alt) {
+            <a href="#">
+              <img [src]="social.image" [alt]="social.alt" />
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h3>Наши услуги</h3>
+        <ul>
+          @for (service of footerServices; track service) {
+            <li>
+              <a href="#">
+                <img src="/footer-arrow.svg" alt="" />
+                {{ service }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Важно для путешествий</h3>
+        <ul>
+          @for (item of footerTravelInfo; track item) {
+            <li>
+              <a href="#">
+                <img src="/footer-arrow.svg" alt="" />
+                {{ item }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <span>ИП Константинопольский К.К., 2023</span>
+        <a href="#">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
 }
+
+<ng-template #messageTemplate let-message>
+  <div class="message" [class]="message.type">
+    <span>{{ message.text }}</span>
+
+    <button type="button" (click)="messageService.closeMessage(message.id)">×</button>
+  </div>
+</ng-template>
+<div class="messages-container">
+  @for (message of messageService.getMessages(); track message.id) {
+    <ng-container
+      [ngTemplateOutlet]="messageTemplate"
+      [ngTemplateOutletContext]="{ $implicit: message }"
+    ></ng-container>
+  }
+</div>
